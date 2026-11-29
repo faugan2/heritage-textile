@@ -234,16 +234,10 @@ export default function TemplateHeader() {
           <i className="fa-solid fa-bag-shopping"></i>
           <span>Plus</span>
         </button>
-        <button
-          className={`bottom-nav__item ${searchOpen ? 'active' : ''}`}
-          onClick={() => {
-            setSearchOpen(!searchOpen)
-            closeAll()
-          }}
-        >
+        <Link to="/search" className="bottom-nav__item" onClick={closeAll}>
           <i className="fa-solid fa-magnifying-glass"></i>
           <span>Recherche</span>
-        </button>
+        </Link>
         <Link to="/account" className="bottom-nav__item" onClick={closeAll}>
           <i className="fa-regular fa-user"></i>
           <span>Compte</span>
