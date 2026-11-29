@@ -125,3 +125,9 @@
   .bottom-nav__icon{position:relative;display:inline-grid;place-items:center}
   .bottom-nav__icon .cart__count{top:-8px;right:-10px}
 }
+
+.mega__close{
+  flex-shrink:0;width:36px;height:36px;border-radius:50%;border:none;background:#f2f4f8;
+  color:var(--navy);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;margin-left:12px
+}
+.mega__close:hover{background:#e4e8f0}

@@ -159,6 +159,9 @@ export default function TemplateHeader() {
                   <button onClick={() => go('/products')}>
                     Tout voir <i className="fa-solid fa-arrow-right ico"></i>
                   </button>
+                  <button className="mega__close" aria-label="Fermer le menu" onClick={closeAll}>
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
                 </div>
                 <div className="mega__grid">
                   {PLUS_CARDS.map(card => (
