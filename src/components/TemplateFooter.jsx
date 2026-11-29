@@ -38,11 +38,13 @@ export default function TemplateFooter() {
             </ul>
             <div className="social">
               <span>Suivez-nous</span>
-              {SOCIALS.map(s => (
-                <a key={s.label} href="#" className={s.cls} aria-label={s.label}>
-                  <i className={s.faIcon}></i>
-                </a>
-              ))}
+              <div className="social-icons">
+                {SOCIALS.map(s => (
+                  <a key={s.label} href="#" className={s.cls} aria-label={s.label}>
+                    <i className={s.faIcon}></i>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
           <p className="copy">
