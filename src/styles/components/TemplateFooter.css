@@ -27,5 +27,7 @@
 @media (max-width:600px){
   .footer__links li{padding:4px 10px}
   .copy::before,.copy::after{display:none}
-  .social{flex-wrap:wrap;justify-content:center}
+  .footer__row{flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  .footer__links{flex:none}
+  .social{width:100%;align-items:center;justify-content:center}
 }
