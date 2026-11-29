@@ -97,3 +97,31 @@
   .logo__text strong{font-size:1.3rem}
   .mega__grid{grid-template-columns:1fr}
 }
+
+
+/* ========== BOTTOM NAV (mobile only) ========== */
+.bottom-nav{display:none}
+
+@media (max-width:600px){
+  /* Hide the top-bar action icons on phones; they live in the bottom bar */
+  .header__actions > .icon-btn,
+  .header__actions > .plus-wrap > .btn-plus{display:none}
+  .header__actions{gap:6px}
+
+  body{padding-bottom:72px}
+
+  .bottom-nav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;z-index:100;
+    background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(10,15,40,.08);
+    justify-content:space-around;align-items:stretch;padding:0 6px env(safe-area-inset-bottom,0)
+  }
+  .bottom-nav__item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    background:none;border:none;color:var(--navy);text-decoration:none;cursor:pointer;
+    font:600 .68rem 'Poppins',sans-serif;position:relative
+  }
+  .bottom-nav__item i{font-size:1.2rem}
+  .bottom-nav__item.active,.bottom-nav__item:active{color:var(--green)}
+  .bottom-nav__icon{position:relative;display:inline-grid;place-items:center}
+  .bottom-nav__icon .cart__count{top:-8px;right:-10px}
+}

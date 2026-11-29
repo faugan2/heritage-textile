@@ -221,6 +221,42 @@ export default function TemplateHeader() {
         </div>
       </header>
 
+      <nav className="bottom-nav" aria-label="Navigation rapide">
+        <button
+          className={`bottom-nav__item ${megaOpen ? 'active' : ''}`}
+          aria-expanded={megaOpen}
+          onClick={e => {
+            e.stopPropagation()
+            setMegaOpen(!megaOpen)
+            setNavOpen(false)
+          }}
+        >
+          <i className="fa-solid fa-bag-shopping"></i>
+          <span>Plus</span>
+        </button>
+        <button
+          className={`bottom-nav__item ${searchOpen ? 'active' : ''}`}
+          onClick={() => {
+            setSearchOpen(!searchOpen)
+            closeAll()
+          }}
+        >
+          <i className="fa-solid fa-magnifying-glass"></i>
+          <span>Recherche</span>
+        </button>
+        <Link to="/account" className="bottom-nav__item" onClick={closeAll}>
+          <i className="fa-regular fa-user"></i>
+          <span>Compte</span>
+        </Link>
+        <Link to="/cart" className="bottom-nav__item" onClick={closeAll}>
+          <span className="bottom-nav__icon">
+            <i className="fa-solid fa-cart-shopping"></i>
+            <span className="cart__count">{getCartCount()}</span>
+          </span>
+          <span>Panier</span>
+        </Link>
+      </nav>
+
       <div className={`overlay ${overlayOn ? 'show' : ''}`} onClick={closeAll}></div>
     </>
   )
