@@ -61,10 +61,13 @@ export default function TemplateFooter() {
         </nav>
 
         <div className="footer-right">
-          <div className="socials">
-            {SOCIALS.map(s => (
-              <a key={s.label} href="#" className={`social-${s.label.toLowerCase()}`} aria-label={s.label}>{s.icon}</a>
-            ))}
+          <div className="footer-social">
+            <p className="footer-social-title">Suivez-nous</p>
+            <div className="socials">
+              {SOCIALS.map(s => (
+                <a key={s.label} href="#" className={`social-${s.label.toLowerCase()}`} aria-label={s.label}>{s.icon}</a>
+              ))}
+            </div>
           </div>
           <p className="footer-slogan">Le textile africain<br />au service du monde</p>
         </div>

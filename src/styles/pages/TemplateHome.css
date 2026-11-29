@@ -783,6 +783,22 @@
   flex-shrink: 0;
 }
 
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.footer-social-title {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
 .socials {
   display: flex;
   align-items: center;
