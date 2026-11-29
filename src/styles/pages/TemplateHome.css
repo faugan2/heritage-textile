@@ -83,8 +83,8 @@
   .why{padding:16px 0 8px}
   .cta{margin:40px 0}
   .hero__inner{grid-template-columns:1fr}
-  .hero__visual{aspect-ratio:auto;height:280px;margin:0 -16px}
-  .hero__img{inset:0;-webkit-mask-image:none;mask-image:none}
+  .hero__visual{aspect-ratio:auto;height:280px;width:100%;margin:0 auto}
+  .hero__img{inset:0;background-size:cover;background-position:center 30%;-webkit-mask-image:none;mask-image:none}
   .hero__content{padding-bottom:0}
 
   .spaces{grid-template-columns:1fr}
