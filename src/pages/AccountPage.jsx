@@ -40,7 +40,7 @@ const SECTIONS = [
       { icon: 'fa-bullhorn', label: 'Publicité', to: '/boutiques-publicite' },
       { icon: 'fa-chart-line', label: 'Investisseurs', to: '/investors' },
       { icon: 'fa-graduation-cap', label: 'Académie textile', to: '/academy' },
-      { icon: 'fa-language', label: 'Langues', to: '/account/settings' }
+      { icon: 'fa-language', label: 'Langues', to: '/account/language' }
     ]
   }
 ]
@@ -99,7 +99,7 @@ export default function AccountPage() {
             <span><i className="fa-solid fa-wallet"></i> Portefeuille</span>
             <i className="fa-solid fa-chevron-right"></i>
           </Link>
-          <Link to="/account/settings" className="acct-quick__btn">
+          <Link to="/account/language" className="acct-quick__btn">
             <span><i className="fa-solid fa-globe"></i> Langue</span>
             <i className="fa-solid fa-chevron-right"></i>
           </Link>
