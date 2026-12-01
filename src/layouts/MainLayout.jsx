@@ -5,8 +5,12 @@ import '../styles/template/base.css'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
-  // Les pages du compte n'affichent pas le pied de page
-  const showFooter = !pathname.startsWith('/account')
+  // Pas de pied de page sur les pages du compte, les fiches produit et le panier
+  const showFooter = !(
+    pathname.startsWith('/account') ||
+    pathname.startsWith('/product/') ||
+    pathname === '/cart'
+  )
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
