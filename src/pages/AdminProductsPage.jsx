@@ -124,6 +124,9 @@ export default function AdminProductsPage() {
                         Refuser
                       </button>
                     )}
+                    <Link to={`/admin/products/${p.id}/edit`} className="adm-btn adm-btn--ghost adm-btn--sm">
+                      Modifier
+                    </Link>
                     <button className="adm-btn adm-btn--danger adm-btn--sm" disabled={busyId === p.id}
                       onClick={() => {
                         if (window.confirm(`Supprimer définitivement « ${p.name} » ?`)) {

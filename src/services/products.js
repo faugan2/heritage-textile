@@ -56,3 +56,7 @@ export async function uploadProductImage(path, file, contentType) {
   const snap = await uploadBytes(ref(storage, path), file, { contentType })
   return getDownloadURL(snap.ref)
 }
+
+// Modification d'un produit par l'admin (champs éditables uniquement)
+export const updateProduct = (id, data) =>
+  updateDoc(doc(db, PRODUCTS_COL, id), { ...data, updatedAt: serverTimestamp() })
