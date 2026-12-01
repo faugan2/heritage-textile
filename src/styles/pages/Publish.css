@@ -28,3 +28,23 @@
 .publish__thumb{position:relative;width:88px;height:88px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
 .publish__thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .publish__thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(20,33,90,.8);color:#fff;cursor:pointer;line-height:1}
+
+/* Étapes du formulaire */
+.publish__steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px;padding:0}
+.publish__steps button{width:100%;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font:600 .85rem Poppins,sans-serif;color:var(--muted);cursor:pointer;text-align:left}
+.publish__steps button:disabled{cursor:default}
+.publish__steps li.is-active button{border-color:var(--yellow);background:var(--cream);color:var(--navy)}
+.publish__steps li.is-done button{color:var(--green)}
+.publish__step-num{width:24px;height:24px;border-radius:50%;background:var(--border);display:grid;place-items:center;font-size:.75rem;flex-shrink:0}
+.publish__steps li.is-active .publish__step-num{background:var(--yellow);color:var(--navy)}
+.publish__steps li.is-done .publish__step-num{background:var(--green);color:#fff}
+.publish__step-label{line-height:1.2}
+.publish__nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.publish__nav .publish__btn{display:inline-flex;align-items:center;gap:8px}
+.publish__summary{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;background:var(--green-light);border-radius:14px;padding:16px 20px;margin:0 0 16px}
+.publish__summary dt{color:var(--muted);font-weight:600}
+.publish__summary dd{margin:0;color:var(--navy);font-weight:600}
+@media (max-width:600px){
+  .publish__steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .publish__step-label{font-size:.78rem}
+}
