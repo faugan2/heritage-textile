@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { useAuth } from '../context/AuthContext'
 import '../styles/template/base.css'
 import '../styles/components/TemplateHeader.css'
 
@@ -42,6 +43,7 @@ const PLUS_CARDS = [
 export default function TemplateHeader() {
   const navigate = useNavigate()
   const { getCartCount } = useCart()
+  const { isAuthenticated } = useAuth()
   const { pathname } = useLocation()
   const [navOpen, setNavOpen] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
@@ -225,33 +227,63 @@ export default function TemplateHeader() {
       </header>
 
       <nav className="bottom-nav" aria-label="Navigation rapide">
-        <button
-          className={`bottom-nav__item ${megaOpen ? 'active' : ''}`}
-          aria-expanded={megaOpen}
-          onClick={e => {
-            e.stopPropagation()
-            setMegaOpen(!megaOpen)
-            setNavOpen(false)
-          }}
-        >
-          <i className="fa-solid fa-bag-shopping"></i>
-          <span>Plus</span>
-        </button>
-        <Link to="/search" className="bottom-nav__item" onClick={closeAll}>
-          <i className="fa-solid fa-magnifying-glass"></i>
-          <span>Recherche</span>
-        </Link>
-        <Link to="/account" className="bottom-nav__item" onClick={closeAll}>
-          <i className="fa-regular fa-user"></i>
-          <span>Compte</span>
-        </Link>
-        <Link to="/cart" className="bottom-nav__item" onClick={closeAll}>
-          <span className="bottom-nav__icon">
-            <i className="fa-solid fa-cart-shopping"></i>
-            <span className="cart__count">{getCartCount()}</span>
-          </span>
-          <span>Panier</span>
-        </Link>
+        {isAuthenticated ? (
+          <>
+            <Link to="/" className={`bottom-nav__item ${pathname === '/' ? 'active' : ''}`} onClick={closeAll}>
+              <i className="fa-solid fa-house"></i>
+              <span>Accueil</span>
+            </Link>
+            <Link to="/search" className="bottom-nav__item" onClick={closeAll}>
+              <i className="fa-solid fa-magnifying-glass"></i>
+              <span>Recherche</span>
+            </Link>
+            <Link to="/publier" className="bottom-nav__item bottom-nav__item--publish" onClick={closeAll} aria-label="Publier">
+              <span className="bottom-nav__publish"><i className="fa-solid fa-plus"></i></span>
+              <span>Publier</span>
+            </Link>
+            <Link to="/cart" className="bottom-nav__item" onClick={closeAll}>
+              <span className="bottom-nav__icon">
+                <i className="fa-solid fa-cart-shopping"></i>
+                <span className="cart__count">{getCartCount()}</span>
+              </span>
+              <span>Panier</span>
+            </Link>
+            <Link to="/account" className={`bottom-nav__item ${pathname.startsWith('/account') ? 'active' : ''}`} onClick={closeAll}>
+              <i className="fa-regular fa-user"></i>
+              <span>Compte</span>
+            </Link>
+          </>
+        ) : (
+          <>
+            <button
+              className={`bottom-nav__item ${megaOpen ? 'active' : ''}`}
+              aria-expanded={megaOpen}
+              onClick={e => {
+                e.stopPropagation()
+                setMegaOpen(!megaOpen)
+                setNavOpen(false)
+              }}
+            >
+              <i className="fa-solid fa-bag-shopping"></i>
+              <span>Plus</span>
+            </button>
+            <Link to="/search" className="bottom-nav__item" onClick={closeAll}>
+              <i className="fa-solid fa-magnifying-glass"></i>
+              <span>Recherche</span>
+            </Link>
+            <Link to="/account" className="bottom-nav__item" onClick={closeAll}>
+              <i className="fa-regular fa-user"></i>
+              <span>Compte</span>
+            </Link>
+            <Link to="/cart" className="bottom-nav__item" onClick={closeAll}>
+              <span className="bottom-nav__icon">
+                <i className="fa-solid fa-cart-shopping"></i>
+                <span className="cart__count">{getCartCount()}</span>
+              </span>
+              <span>Panier</span>
+            </Link>
+          </>
+        )}
       </nav>
 
       <div className={`overlay ${overlayOn ? 'show' : ''}`} onClick={closeAll}></div>
