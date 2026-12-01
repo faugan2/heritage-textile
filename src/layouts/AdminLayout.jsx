@@ -7,7 +7,6 @@ import '../styles/pages/AdminLayout.css'
 const NAV = [
   { to: '/admin', label: 'Tableau de bord', icon: 'fa-gauge' },
   { to: '/admin/products', label: 'Produits', icon: 'fa-box-open', pendingBadge: true },
-  { to: '/admin/products/new', label: 'Ajouter un produit', icon: 'fa-plus' },
   { to: '/admin/categories', label: 'Catégories', icon: 'fa-tags' },
   { to: '/admin/countries', label: 'Pays', icon: 'fa-globe' },
   { to: '/admin/users', label: 'Utilisateurs', icon: 'fa-users' },
