@@ -62,7 +62,7 @@
 @media (max-width:992px){
   .pdp{grid-template-columns:minmax(0,1fr);gap:28px}
   .pdp-gallery__main{height:420px}
-  .pdp-related__grid{grid-template-columns:repeat(2,1fr)}
+  .pdp-related__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media (max-width:600px){
@@ -70,7 +70,14 @@
   .pdp-thumb{width:56px;height:56px}
   .pdp-thumbs{gap:8px}
   .pdp-details{grid-template-columns:minmax(0,1fr)}
-  .pdp-related__grid{grid-template-columns:minmax(0,1fr)}
+  .pdp-related{margin-top:40px;padding-top:32px}
+  .pdp-related h2{font-size:1.3rem;margin-bottom:18px}
+  .pdp-related__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pdp-related__img{height:150px}
+  .pdp-related__body{padding:10px 12px}
+  .pdp-related__body p{font-size:.85rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pdp-related__body span{font-size:.9rem}
+  .pdp-related__origin{font-size:.74rem}
   .pdp-buy{flex-wrap:wrap}
   .pdp-buy .btn{width:100%}
 }
