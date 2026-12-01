@@ -52,6 +52,7 @@ import { ArtisanProductsPage, ArtisanOrdersPage, ArtisanStatsPage, ArtisanPayout
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import { AdminUsersPage, AdminOrdersPage, AdminContentPage, AdminAnalyticsPage, AdminSecurityPage } from './pages/AdminSubPages'
 import AdminProductsPage from './pages/AdminProductsPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 // Pages - Info
 import AboutPage from './pages/AboutPage'
@@ -216,6 +217,9 @@ function AppContent() {
           <Route path="/homme" element={<SubcategoriesPage />} />
           <Route path="/homme/:subcategory" element={<ProductsPage />} />
           <Route path="/collections" element={<CollectionsPage />} />
+
+          {/* 404 : toute route non reconnue */}
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </Router>

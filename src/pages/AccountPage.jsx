@@ -19,6 +19,13 @@ const SECTIONS = [
     ]
   },
   {
+    title: 'Administration',
+    adminOnly: true,
+    items: [
+      { icon: 'fa-shield-halved', label: 'Gérer les produits', to: '/admin/products' }
+    ]
+  },
+  {
     title: 'Services & informations',
     items: [
       { icon: 'fa-file-lines', label: 'Conditions', to: '/terms' },
@@ -65,6 +72,7 @@ export default function AccountPage() {
   const name = userData?.displayName || user?.displayName || user?.email?.split('@')[0] || 'Utilisateur'
   const balance = userData?.walletBalance ?? 0
   const isArtisan = userRole === 'artisan'
+  const isAdmin = userRole === 'admin'
   const isMember = Boolean(userData)
 
   return (
@@ -97,7 +105,7 @@ export default function AccountPage() {
           </Link>
         </div>
 
-        {SECTIONS.map(section => {
+        {SECTIONS.filter(section => !section.adminOnly || isAdmin).map(section => {
           const items = section.items.filter(i => !i.artisanOnly || isArtisan)
           return (
             <section key={section.title} className="acct-section">
