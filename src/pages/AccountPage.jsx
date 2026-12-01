@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { doc, getDoc } from 'firebase/firestore'
 import { db } from '../config/firebase'
@@ -44,8 +44,7 @@ function initialsOf(name) {
 }
 
 export default function AccountPage() {
-  const { user, userRole, logout } = useAuth()
-  const navigate = useNavigate()
+  const { user, userRole } = useAuth()
   const [userData, setUserData] = useState(null)
 
   useEffect(() => {
@@ -67,11 +66,6 @@ export default function AccountPage() {
   const balance = userData?.walletBalance ?? 0
   const isArtisan = userRole === 'artisan'
   const isMember = Boolean(userData)
-
-  const handleLogout = async () => {
-    await logout()
-    navigate('/login')
-  }
 
   return (
     <div className="acct">
@@ -119,12 +113,6 @@ export default function AccountPage() {
             </section>
           )
         })}
-
-        <div className="acc-logout">
-          <button onClick={handleLogout}>
-            <i className="fa-solid fa-right-from-bracket"></i> Déconnexion
-          </button>
-        </div>
       </div>
     </div>
   )

@@ -43,7 +43,7 @@ const PLUS_CARDS = [
 export default function TemplateHeader() {
   const navigate = useNavigate()
   const { getCartCount } = useCart()
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, logout } = useAuth()
   const { pathname } = useLocation()
   const [navOpen, setNavOpen] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
@@ -139,6 +139,18 @@ export default function TemplateHeader() {
                 </li>
               ))}
             </ul>
+            {isAuthenticated && (
+              <button
+                className="nav__logout"
+                onClick={async () => {
+                  closeAll()
+                  await logout()
+                  navigate('/login')
+                }}
+              >
+                <i className="fa-solid fa-right-from-bracket"></i> Déconnexion
+              </button>
+            )}
           </nav>
 
           <div className="header__actions">
