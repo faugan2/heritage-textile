@@ -47,7 +47,8 @@ import { AIPhotoEditorPage, AIContentGeneratorPage, AIMarketingPage } from './pa
 
 // Pages - Artisan
 import ArtisanDashboardPage from './pages/ArtisanDashboardPage'
-import { ArtisanOrdersPage, ArtisanStatsPage, ArtisanPayoutPage } from './pages/ArtisanSubPages'
+import { ArtisanStatsPage, ArtisanPayoutPage } from './pages/ArtisanSubPages'
+import ArtisanOrdersPage from './pages/ArtisanOrdersPage'
 import ArtisanProductsPage from './pages/ArtisanProductsPage'
 
 // Pages - Admin
