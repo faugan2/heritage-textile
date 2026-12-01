@@ -238,15 +238,20 @@ export default function TemplateHeader() {
               <i className="fa-solid fa-house"></i>
               <span>Accueil</span>
             </Link>
+            <button
+              className={`bottom-nav__item ${megaOpen ? 'active' : ''}`}
+              aria-expanded={megaOpen}
+              onClick={e => {
+                e.stopPropagation()
+                setMegaOpen(!megaOpen)
+                setNavOpen(false)
+              }}
+            >
+              <i className="fa-solid fa-bag-shopping"></i>
+              <span>Plus</span>
+            </button>
             <Link to="/publier" className="bottom-nav__item bottom-nav__item--publish" onClick={closeAll} aria-label="Publier">
               <span className="bottom-nav__publish"><i className="fa-solid fa-plus"></i></span>
-            </Link>
-            <Link to="/cart" className="bottom-nav__item" onClick={closeAll}>
-              <span className="bottom-nav__icon">
-                <i className="fa-solid fa-cart-shopping"></i>
-                <span className="cart__count">{getCartCount()}</span>
-              </span>
-              <span>Panier</span>
             </Link>
             <Link to="/account" className={`bottom-nav__item ${pathname.startsWith('/account') ? 'active' : ''}`} onClick={closeAll}>
               <i className="fa-regular fa-user"></i>
@@ -255,6 +260,10 @@ export default function TemplateHeader() {
           </>
         ) : (
           <>
+            <Link to="/" className="bottom-nav__item" onClick={closeAll}>
+              <i className="fa-solid fa-house"></i>
+              <span>Accueil</span>
+            </Link>
             <button
               className={`bottom-nav__item ${megaOpen ? 'active' : ''}`}
               aria-expanded={megaOpen}
@@ -270,13 +279,6 @@ export default function TemplateHeader() {
             <Link to="/account" className="bottom-nav__item" onClick={closeAll}>
               <i className="fa-regular fa-user"></i>
               <span>Compte</span>
-            </Link>
-            <Link to="/cart" className="bottom-nav__item" onClick={closeAll}>
-              <span className="bottom-nav__icon">
-                <i className="fa-solid fa-cart-shopping"></i>
-                <span className="cart__count">{getCartCount()}</span>
-              </span>
-              <span>Panier</span>
             </Link>
           </>
         )}
