@@ -162,3 +162,15 @@
 
 /* Smaller Publier circle on phones */
 @media (max-width:600px){ .bottom-nav__publish{width:46px;height:46px;font-size:1.05rem} }
+
+/* Phone top bar: Plus, search and cart share the space between logo and burger */
+@media (max-width:600px){
+  .header__actions{flex:1;gap:0;justify-content:flex-end;min-width:0}
+  .header__actions > .plus-wrap,
+  .header__actions > .search-toggle,
+  .header__actions > .cart{flex:1;display:flex;justify-content:center;align-items:center;width:auto;max-width:60px}
+  .header__actions > .plus-wrap{max-width:none}
+  .header__actions > .btn-plus,
+  .header__actions .plus-wrap .btn-plus{margin:0 auto}
+  .burger{flex:0 0 auto;margin-left:4px}
+}
