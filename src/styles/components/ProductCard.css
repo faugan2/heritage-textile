@@ -19,3 +19,16 @@
 
 .pcard__origin{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin:0 0 6px}
 .pcard__flag{width:18px;height:12px;object-fit:cover;border-radius:2px;border:1px solid var(--border);flex-shrink:0}
+
+@media (max-width:600px){
+  .pcard__media{height:170px}
+  .pcard__body{padding:12px;gap:6px}
+  .pcard__name{font-size:.88rem}
+  .pcard__price{font-size:.98rem}
+  .pcard__foot{flex-direction:column;align-items:stretch;gap:8px}
+  .pcard__actions{gap:6px}
+  .pcard__btn{flex:1;justify-content:center;padding:8px 10px;font-size:.76rem}
+  .pcard__fav{width:34px;height:34px}
+  .pcard__origin{font-size:.74rem}
+  .pcard__badge{top:8px;right:8px;font-size:.66rem;padding:3px 8px}
+}
