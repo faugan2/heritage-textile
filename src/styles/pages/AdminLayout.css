@@ -70,3 +70,9 @@
 .adl-add input{flex:1;min-width:0;border:1px solid var(--border);border-radius:999px;padding:10px 16px;font:inherit}
 .adl-add input:focus{outline:2px solid var(--yellow);border-color:transparent}
 @media (max-width:900px){ .adl-tax{grid-template-columns:1fr} }
+
+/* Photos produit (édition) */
+.adl-photo{position:relative}
+.adl-photo__tools{position:absolute;top:6px;right:6px;display:flex;gap:4px;align-items:center}
+.adl-photo__tools button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(20,33,90,.85);color:#fff;cursor:pointer;font-size:.75rem}
+.adl-photo__main{background:var(--yellow);color:var(--navy);font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 8px}

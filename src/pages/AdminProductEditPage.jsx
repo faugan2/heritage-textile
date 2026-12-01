@@ -2,12 +2,15 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import { doc, getDoc } from 'firebase/firestore'
 import { db } from '../config/firebase'
-import { updateProduct, PRODUCTS_COL } from '../services/products'
+import { updateProduct, uploadProductImage, PRODUCTS_COL } from '../services/products'
 import { useActiveNames } from '../hooks/useTaxonomy'
 import { CATEGORIES_COL, COUNTRIES_COL } from '../services/taxonomy'
 import '../styles/template/base.css'
 import '../styles/pages/Publish.css'
 import '../styles/pages/AdminLayout.css'
+
+const MAX_PHOTOS = 5
+const MAX_SIZE_MB = 5
 
 const STATUSES = [
   { value: 'approved', label: 'Publié' },
@@ -23,7 +26,8 @@ export default function AdminProductEditPage() {
 
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
-  const [images, setImages] = useState([])
+  // Photos dans l'ordre d'affichage : { type: 'old', url } ou { type: 'new', file, url }
+  const [photos, setPhotos] = useState([])
   const [owner, setOwner] = useState('')
   const [form, setForm] = useState({ title: '', category: '', price: '', quantity: '', country: '', description: '', status: 'approved' })
   const [errors, setErrors] = useState({})
@@ -37,7 +41,7 @@ export default function AdminProductEditPage() {
         if (!active) return
         if (!snap.exists()) { setNotFound(true); return }
         const d = snap.data()
-        setImages(Array.isArray(d.images) ? d.images : [])
+        setPhotos((Array.isArray(d.images) ? d.images : []).map(url => ({ type: 'old', url })))
         setOwner(d.ownerEmail || 'Base VPTT')
         setForm({
           title: d.title || '',
@@ -64,6 +68,28 @@ export default function AdminProductEditPage() {
     [countryNames, form.country]
   )
 
+  const addPhotos = e => {
+    const files = Array.from(e.target.files || [])
+    e.target.value = ''
+    const valid = files.filter(f => f.type.startsWith('image/') && f.size <= MAX_SIZE_MB * 1024 * 1024)
+    const room = MAX_PHOTOS - photos.length
+    const added = valid.slice(0, Math.max(room, 0)).map(file => ({ type: 'new', file, url: URL.createObjectURL(file) }))
+    if (valid.length > added.length) setServerError(`Maximum ${MAX_PHOTOS} photos, de ${MAX_SIZE_MB} Mo chacune.`)
+    setPhotos(p => [...p, ...added])
+    setErrors(e2 => ({ ...e2, photos: undefined }))
+  }
+
+  const removePhoto = i => {
+    setPhotos(p => {
+      const item = p[i]
+      if (item.type === 'new') URL.revokeObjectURL(item.url)
+      return p.filter((_, j) => j !== i)
+    })
+  }
+
+  // La première photo est la photo principale
+  const makeMain = i => setPhotos(p => [p[i], ...p.filter((_, j) => j !== i)])
+
   const set = (key, value) => {
     setForm(f => ({ ...f, [key]: value }))
     setErrors(e => ({ ...e, [key]: undefined }))
@@ -78,6 +104,7 @@ export default function AdminProductEditPage() {
     if (!form.price || Number.isNaN(price) || price <= 0) e.price = 'Indiquez un prix valide en F CFA.'
     const qty = Number(form.quantity)
     if (form.quantity === '' || Number.isNaN(qty) || qty < 0) e.quantity = 'Quantité invalide.'
+    if (photos.length === 0) e.photos = 'Ajoutez au moins une photo.'
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -88,7 +115,17 @@ export default function AdminProductEditPage() {
     if (!validate()) return
     setSaving(true)
     try {
+      const finalImages = await Promise.all(photos.map((p, i) => (
+        p.type === 'old'
+          ? p.url
+          : uploadProductImage(
+              `her_products/${id}/${Date.now()}-${i}-${p.file.name.replace(/[^\w.-]/g, '_')}`,
+              p.file,
+              p.file.type
+            )
+      )))
       await updateProduct(id, {
+        images: finalImages,
         title: form.title.trim(),
         category: form.category,
         country: form.country,
@@ -125,13 +162,26 @@ export default function AdminProductEditPage() {
           <p>Publié par : {owner}</p>
         </div>
 
-        {images.length > 0 && (
+        <div className="publish__field">
+          <label>Photos ({photos.length}/{MAX_PHOTOS}) — la première est la photo principale</label>
           <div className="publish__thumbs">
-            {images.map((src, i) => (
-              <div key={i} className="publish__thumb"><img src={src} alt="" /></div>
+            {photos.map((p, i) => (
+              <div key={`${i}-${p.url}`} className="publish__thumb adl-photo">
+                <img src={p.url} alt="" />
+                <div className="adl-photo__tools">
+                  {i === 0
+                    ? <span className="adl-photo__main">Principale</span>
+                    : <button type="button" title="Mettre en photo principale" aria-label="Mettre en photo principale" onClick={() => makeMain(i)}><i className="fa-solid fa-star"></i></button>}
+                  <button type="button" title="Retirer cette photo" aria-label="Retirer cette photo" onClick={() => removePhoto(i)}><i className="fa-solid fa-xmark"></i></button>
+                </div>
+              </div>
             ))}
           </div>
-        )}
+          {photos.length < MAX_PHOTOS && (
+            <input type="file" accept="image/*" multiple onChange={addPhotos} />
+          )}
+          {errors.photos && <small className="publish__error">{errors.photos}</small>}
+        </div>
 
         <form className="publish__form" onSubmit={submit} noValidate>
           <div className="publish__field">
