@@ -149,3 +149,10 @@
   .bottom-nav{padding:0 4px}
   .bottom-nav__item{font-size:.66rem}
 }
+
+/* Mobile top bar: "Plus" becomes a round icon button, same size as search and cart */
+@media (max-width:600px){
+  .btn-plus{width:36px;height:36px;padding:0;border-radius:50%;justify-content:center;font-size:1rem;gap:0}
+  .btn-plus .plus-label,
+  .btn-plus .ico{display:none}
+}

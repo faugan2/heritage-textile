@@ -152,7 +152,7 @@ export default function TemplateHeader() {
                   setNavOpen(false)
                 }}
               >
-                Plus <i className="fa-solid fa-arrow-right ico"></i>
+                <i className="fa-solid fa-bag-shopping"></i><span className="plus-label">Plus</span> <i className="fa-solid fa-arrow-right ico"></i>
               </button>
 
               <div className={`mega ${megaOpen ? 'open' : ''}`} onClick={e => e.stopPropagation()}>
