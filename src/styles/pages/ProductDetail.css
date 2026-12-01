@@ -1,14 +1,15 @@
 .pdp-back{display:inline-flex;align-items:center;gap:8px;margin:28px 0 18px;font-weight:600;color:var(--green);background:none;border:none;cursor:pointer;font-family:inherit}
 .pdp-back:hover{text-decoration:underline}
 
-.pdp{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-bottom:48px;align-items:start}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-bottom:48px;align-items:start}
+.pdp>*{min-width:0}
 
 .pdp-gallery{display:grid;gap:14px}
 .pdp-gallery__main{position:relative;border-radius:var(--radius);overflow:hidden;background:#f6f7fb;height:560px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
 .pdp-gallery__main img{width:100%;height:100%;object-fit:contain}
 .pdp-fav{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;color:var(--orange);font-size:1.05rem;transition:.2s}
 .pdp-fav:hover{transform:scale(1.08)}
-.pdp-thumbs{display:flex;gap:12px}
+.pdp-thumbs{display:flex;flex-wrap:wrap;gap:12px}
 .pdp-thumb{width:80px;height:80px;border-radius:12px;overflow:hidden;border:2px solid var(--border);background:#f6f7fb;padding:0;cursor:pointer;transition:.2s}
 .pdp-thumb.is-active{border-color:var(--yellow)}
 .pdp-thumb img{width:100%;height:100%;object-fit:cover}
@@ -59,16 +60,17 @@
 .pdp-related__body p{font-weight:600;color:var(--navy);font-size:.95rem}
 
 @media (max-width:992px){
-  .pdp{grid-template-columns:1fr;gap:28px}
+  .pdp{grid-template-columns:minmax(0,1fr);gap:28px}
   .pdp-gallery__main{height:420px}
   .pdp-related__grid{grid-template-columns:repeat(2,1fr)}
 }
 
 @media (max-width:600px){
   .pdp-gallery__main{height:340px}
-  .pdp-thumb{width:64px;height:64px}
-  .pdp-details{grid-template-columns:1fr}
-  .pdp-related__grid{grid-template-columns:1fr}
+  .pdp-thumb{width:56px;height:56px}
+  .pdp-thumbs{gap:8px}
+  .pdp-details{grid-template-columns:minmax(0,1fr)}
+  .pdp-related__grid{grid-template-columns:minmax(0,1fr)}
   .pdp-buy{flex-wrap:wrap}
   .pdp-buy .btn{width:100%}
 }
