@@ -20,6 +20,7 @@ import WalletPageV2 from './pages/WalletPageV2'
 import PaymentPage from './pages/PaymentPage'
 import FavoritesPage from './pages/FavoritesPage'
 import AccountPage from './pages/AccountPage'
+import PublishPage from './pages/PublishPage'
 import SearchPage from './pages/SearchPage'
 import { WishlistPage, SubscriptionsPage, ReviewsPage, ArtisanProfilePage } from './pages/AdditionalPages'
 
@@ -134,6 +135,7 @@ function AppContent() {
           <Route path="/account/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
           <Route path="/account/orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
           <Route path="/account/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+          <Route path="/publier" element={<ProtectedRoute><PublishPage /></ProtectedRoute>} />
 
           {/* Pôle Culturel */}
           <Route path="/gallery" element={<GalleryPage />} />
