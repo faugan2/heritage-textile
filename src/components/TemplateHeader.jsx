@@ -238,18 +238,6 @@ export default function TemplateHeader() {
               <i className="fa-solid fa-house"></i>
               <span>Accueil</span>
             </Link>
-            <button
-              className={`bottom-nav__item ${megaOpen ? 'active' : ''}`}
-              aria-expanded={megaOpen}
-              onClick={e => {
-                e.stopPropagation()
-                setMegaOpen(!megaOpen)
-                setNavOpen(false)
-              }}
-            >
-              <i className="fa-solid fa-bag-shopping"></i>
-              <span>Plus</span>
-            </button>
             <Link to="/publier" className="bottom-nav__item bottom-nav__item--publish" onClick={closeAll} aria-label="Publier">
               <span className="bottom-nav__publish"><i className="fa-solid fa-plus"></i></span>
             </Link>
@@ -264,18 +252,6 @@ export default function TemplateHeader() {
               <i className="fa-solid fa-house"></i>
               <span>Accueil</span>
             </Link>
-            <button
-              className={`bottom-nav__item ${megaOpen ? 'active' : ''}`}
-              aria-expanded={megaOpen}
-              onClick={e => {
-                e.stopPropagation()
-                setMegaOpen(!megaOpen)
-                setNavOpen(false)
-              }}
-            >
-              <i className="fa-solid fa-bag-shopping"></i>
-              <span>Plus</span>
-            </button>
             <Link to="/account" className="bottom-nav__item" onClick={closeAll}>
               <i className="fa-regular fa-user"></i>
               <span>Compte</span>
