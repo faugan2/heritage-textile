@@ -16,3 +16,6 @@
 .pcard__fav:hover{border-color:var(--yellow);transform:scale(1.08)}
 .pcard__fav.is-active{background:#fff8e6;border-color:#f7e5bb}
 .pcard__link{display:flex;flex-direction:column;height:100%}
+
+.pcard__origin{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.pcard__flag{width:18px;height:12px;object-fit:cover;border-radius:2px;border:1px solid var(--border);flex-shrink:0}

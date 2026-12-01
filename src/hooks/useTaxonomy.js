@@ -16,10 +16,28 @@ export function useActiveNames(colName) {
 }
 
 // Drapeaux des pays actifs : { 'Togo': 'https://…', … }
-export function useCountryFlags() {
-  const [items, setItems] = useState([])
+// Une seule écoute Firestore partagée par toute l'application
+let latestCountries = null
+const countryListeners = new Set()
+let stopCountries = null
 
-  useEffect(() => subscribeList(COUNTRIES_COL, setItems), [])
+function ensureCountryStore() {
+  if (stopCountries) return
+  stopCountries = subscribeList(COUNTRIES_COL, items => {
+    latestCountries = items
+    countryListeners.forEach(fn => fn(items))
+  })
+}
+
+export function useCountryFlags() {
+  const [items, setItems] = useState(latestCountries || [])
+
+  useEffect(() => {
+    countryListeners.add(setItems)
+    ensureCountryStore()
+    if (latestCountries) setItems(latestCountries)
+    return () => { countryListeners.delete(setItems) }
+  }, [])
 
   const flags = useMemo(() => {
     const map = {}

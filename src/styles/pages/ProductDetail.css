@@ -82,3 +82,5 @@
 .pdp-btn--in-cart:hover{transform:none;box-shadow:none}
 
 .pdp-flag{width:22px;height:15px;object-fit:cover;border-radius:3px;margin-right:6px;vertical-align:middle;border:1px solid var(--border)}
+.pdp-related__origin{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);font-weight:500;margin-top:2px}
+.pdp-related__origin img{width:18px;height:12px;object-fit:cover;border-radius:2px;border:1px solid var(--border)}

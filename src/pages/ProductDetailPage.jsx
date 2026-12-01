@@ -86,7 +86,8 @@ export default function ProductDetailPage() {
                   name: product.name,
                   price: formatPrice(unitPrice),
         priceNum: unitPrice,
-                  image: product.image
+                  image: product.image,
+                  artisanCountry: product.artisanCountry
                 })}
               >
                 <i className={isFav ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}></i>
@@ -196,6 +197,12 @@ export default function ProductDetailPage() {
                   </div>
                   <div className="pdp-related__body">
                     <p>{item.name}</p>
+                    {item.artisanCountry && (
+                      <small className="pdp-related__origin">
+                        {countryFlags[item.artisanCountry] && <img src={countryFlags[item.artisanCountry]} alt="" />}
+                        {item.artisanCountry}
+                      </small>
+                    )}
                     <span>{item.price}</span>
                   </div>
                 </div>

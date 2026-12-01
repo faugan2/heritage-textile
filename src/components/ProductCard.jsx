@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useFavorites } from '../context/FavoritesContext'
+import { useCountryFlags } from '../hooks/useTaxonomy'
 import '../styles/components/ProductCard.css'
 
-export default function ProductCard({ id, name, price, image, badge }) {
+export default function ProductCard({ id, name, price, image, badge, artisanCountry = '' }) {
   const { addToCart, isInCart } = useCart()
   const { toggleFavorite, isFavorite } = useFavorites()
+  const { flags } = useCountryFlags()
 
   const handleAddToCart = (e) => {
     e.preventDefault()
@@ -16,7 +18,7 @@ export default function ProductCard({ id, name, price, image, badge }) {
 
   const handleToggleFavorite = (e) => {
     e.preventDefault()
-    toggleFavorite({ id, name, price, image })
+    toggleFavorite({ id, name, price, image, artisanCountry })
   }
 
   const favorite = isFavorite(id)
@@ -32,6 +34,13 @@ export default function ProductCard({ id, name, price, image, badge }) {
 
         <div className="pcard__body">
           <h3 className="pcard__name">{name}</h3>
+
+          {artisanCountry && (
+            <p className="pcard__origin">
+              {flags[artisanCountry] && <img className="pcard__flag" src={flags[artisanCountry]} alt="" />}
+              <span>{artisanCountry}</span>
+            </p>
+          )}
 
           <div className="pcard__foot">
             <p className="pcard__price">{price}</p>
