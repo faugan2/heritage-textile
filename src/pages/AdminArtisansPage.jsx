@@ -99,15 +99,20 @@ export default function AdminArtisansPage() {
                 const missing = missingFields(a)
                 return (
                   <li key={a.id} className="adl-row">
-                    <div>
-                      <span className="adl-row__name">{a.name || 'Sans nom'}</span>
+                    <div className="adl-row__main">
+                      {a.image
+                        ? <img className="adl-avatar" src={a.image} alt="" />
+                        : <span className="adl-avatar adl-avatar--empty"><i className="fa-regular fa-user"></i></span>}
+                      <div>
+                        <span className="adl-row__name">{a.name || 'Sans nom'}</span>
                       <small className="adl-card__hint" style={{ display: 'block', margin: 0 }}>
                         {[a.city, a.country].filter(Boolean).join(', ') || 'Lieu non renseigné'}
                         {a.userId ? ' · compte lié' : ''}
                       </small>
-                      <small className={missing.length ? 'adl-badge adl-badge--warn' : 'adl-badge adl-badge--ok'}>
-                        {missing.length ? `Incomplet : ${missing.join(', ')}` : 'Complet'}
-                      </small>
+                        <small className={missing.length ? 'adl-badge adl-badge--warn' : 'adl-badge adl-badge--ok'}>
+                          {missing.length ? `Incomplet : ${missing.join(', ')}` : 'Complet'}
+                        </small>
+                      </div>
                     </div>
                     <div className="adl-row__actions">
                       <Link to={`/admin/artisans/${a.id}/edit`} className="adm-btn adm-btn--ghost adm-btn--icon" title="Modifier" aria-label={`Modifier ${a.name}`}>
