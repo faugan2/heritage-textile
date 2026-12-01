@@ -7,6 +7,7 @@ import { formatPrice } from '../services/price'
 import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/AdminProducts.css'
+import '../styles/pages/AdminLayout.css'
 
 const STATUS = {
   approved: { label: 'Publié', cls: 'adl-badge--ok' },
