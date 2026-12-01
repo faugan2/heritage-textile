@@ -182,7 +182,7 @@ export default function TemplateHeader() {
               </div>
             </div>
 
-            <button className="icon-btn" aria-label="Rechercher" onClick={() => setSearchOpen(!searchOpen)}>
+            <button className="icon-btn search-toggle" aria-label="Rechercher" onClick={() => setSearchOpen(!searchOpen)}>
               <i className="fa-solid fa-magnifying-glass"></i>
             </button>
             <Link to="/account" className="icon-btn" aria-label="Mon compte">
@@ -238,10 +238,6 @@ export default function TemplateHeader() {
               <i className="fa-solid fa-house"></i>
               <span>Accueil</span>
             </Link>
-            <Link to="/search" className="bottom-nav__item" onClick={closeAll}>
-              <i className="fa-solid fa-magnifying-glass"></i>
-              <span>Recherche</span>
-            </Link>
             <Link to="/publier" className="bottom-nav__item bottom-nav__item--publish" onClick={closeAll} aria-label="Publier">
               <span className="bottom-nav__publish"><i className="fa-solid fa-plus"></i></span>
             </Link>
@@ -271,10 +267,6 @@ export default function TemplateHeader() {
               <i className="fa-solid fa-bag-shopping"></i>
               <span>Plus</span>
             </button>
-            <Link to="/search" className="bottom-nav__item" onClick={closeAll}>
-              <i className="fa-solid fa-magnifying-glass"></i>
-              <span>Recherche</span>
-            </Link>
             <Link to="/account" className="bottom-nav__item" onClick={closeAll}>
               <i className="fa-regular fa-user"></i>
               <span>Compte</span>

@@ -104,7 +104,7 @@
 
 @media (max-width:600px){
   /* Hide the top-bar action icons on phones; they live in the bottom bar */
-  .header__actions > .icon-btn,
+  .header__actions > .icon-btn:not(.search-toggle),
   .header__actions > .plus-wrap > .btn-plus{display:none}
   .header__actions{gap:6px}
 
