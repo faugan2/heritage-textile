@@ -159,3 +159,6 @@
 
 /* Publier circle centred vertically in the 64px bottom bar */
 @media (max-width:600px){ .bottom-nav__item--publish{padding:0} .bottom-nav__publish{margin:0 auto} }
+
+/* Smaller Publier circle on phones */
+@media (max-width:600px){ .bottom-nav__publish{width:46px;height:46px;font-size:1.05rem} }
