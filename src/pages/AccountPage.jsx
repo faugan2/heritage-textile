@@ -6,15 +6,16 @@ import { db } from '../config/firebase'
 import '../styles/template/base.css'
 import '../styles/pages/Account.css'
 
-// Sections mirror the approved mockup. `artisanOnly` items show only for artisan accounts.
+// Sections mirror the approved mockup.
 const SECTIONS = [
   {
     title: 'Boutique & commandes',
     items: [
       { icon: 'fa-user', label: 'Mon profil', to: '/account/profile' },
-      { icon: 'fa-store', label: 'Ma boutique', to: '/artisan/dashboard', artisanOnly: true },
-      { icon: 'fa-chart-column', label: 'Mes ventes', to: '/artisan/orders', artisanOnly: true },
+      { icon: 'fa-store', label: 'Ma boutique', to: '/artisan/dashboard' },
+      { icon: 'fa-chart-column', label: 'Mes ventes', to: '/artisan/orders' },
       { icon: 'fa-box', label: 'Mes commandes', to: '/account/orders' },
+      { icon: 'fa-envelope', label: 'Messages', to: '/account/messages' },
       { icon: 'fa-heart', label: 'Favoris', to: '/favorites' }
     ]
   },
@@ -71,7 +72,6 @@ export default function AccountPage() {
 
   const name = userData?.displayName || user?.displayName || user?.email?.split('@')[0] || 'Utilisateur'
   const balance = userData?.walletBalance ?? 0
-  const isArtisan = userRole === 'artisan'
   const isAdmin = userRole === 'admin'
   const isMember = Boolean(userData)
 
@@ -106,7 +106,7 @@ export default function AccountPage() {
         </div>
 
         {SECTIONS.filter(section => !section.adminOnly || isAdmin).map(section => {
-          const items = section.items.filter(i => !i.artisanOnly || isArtisan)
+          const items = section.items
           return (
             <section key={section.title} className="acct-section">
               <h2>{section.title}</h2>
