@@ -35,13 +35,14 @@ export function AuthProvider({ children }) {
         // Get user role from Firestore
         try {
           const userDoc = await getDoc(doc(db, 'her_users', currentUser.uid))
+          console.log('[DEBUG auth] uid connecté:', currentUser.uid, '| email:', currentUser.email, '| document existe:', userDoc.exists(), '| role lu:', userDoc.exists() ? userDoc.data().role : '(aucun)')
           if (userDoc.exists()) {
             setUserRole(userDoc.data().role || 'user')
           } else {
             setUserRole('user')
           }
         } catch (error) {
-          console.error('Error fetching user role:', error)
+          console.error('[DEBUG auth] Error fetching user role:', error)
           setUserRole('user')
         }
       } else {
