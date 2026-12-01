@@ -53,6 +53,7 @@ import AdminDashboardPage from './pages/AdminDashboardPage'
 import { AdminUsersPage, AdminOrdersPage, AdminContentPage, AdminAnalyticsPage, AdminSecurityPage } from './pages/AdminSubPages'
 import AdminProductsPage from './pages/AdminProductsPage'
 import NotFoundPage from './pages/NotFoundPage'
+import AdminLayout from './layouts/AdminLayout'
 
 // Pages - Info
 import AboutPage from './pages/AboutPage'
@@ -170,14 +171,6 @@ function AppContent() {
           <Route path="/artisan/payout" element={<ArtisanPayoutPage />} />
 
           {/* Admin Dashboard */}
-          <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
-          <Route path="/admin/users" element={<AdminUsersPage />} />
-          <Route path="/admin/products" element={<ProtectedRoute requiredRole="admin"><AdminProductsPage /></ProtectedRoute>} />
-          <Route path="/admin/products/new" element={<ProtectedRoute requiredRole="admin"><PublishPage asAdmin /></ProtectedRoute>} />
-          <Route path="/admin/orders" element={<AdminOrdersPage />} />
-          <Route path="/admin/content" element={<AdminContentPage />} />
-          <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />
-          <Route path="/admin/security" element={<AdminSecurityPage />} />
 
           {/* Info Pages */}
           <Route path="/about" element={<AboutPage />} />
@@ -221,6 +214,19 @@ function AppContent() {
           {/* 404 : toute route non reconnue */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
+        {/* Espace administration : barre latérale, réservé au rôle admin */}
+        <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminLayout /></ProtectedRoute>}>
+          <Route index element={<AdminDashboardPage />} />
+          <Route path="dashboard" element={<Navigate to="/admin" replace />} />
+          <Route path="products" element={<AdminProductsPage />} />
+          <Route path="products/new" element={<PublishPage asAdmin />} />
+          <Route path="users" element={<AdminUsersPage />} />
+          <Route path="orders" element={<AdminOrdersPage />} />
+          <Route path="content" element={<AdminContentPage />} />
+          <Route path="analytics" element={<AdminAnalyticsPage />} />
+          <Route path="security" element={<AdminSecurityPage />} />
+        </Route>
+
       </Routes>
     </Router>
   )

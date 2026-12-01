@@ -22,7 +22,7 @@ const SECTIONS = [
     title: 'Administration',
     adminOnly: true,
     items: [
-      { icon: 'fa-shield-halved', label: 'Gérer les produits', to: '/admin/products' }
+      { icon: 'fa-shield-halved', label: 'Espace admin', to: '/admin' }
     ]
   },
   {
