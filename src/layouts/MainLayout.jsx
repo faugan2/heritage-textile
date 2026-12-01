@@ -5,9 +5,10 @@ import '../styles/template/base.css'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
-  // Pas de pied de page sur les pages du compte, les fiches produit et le panier
+  // Pas de pied de page sur les pages du compte, la boutique, les fiches produit et le panier
   const showFooter = !(
     pathname.startsWith('/account') ||
+    pathname.startsWith('/products') ||
     pathname.startsWith('/product/') ||
     pathname === '/cart'
   )
