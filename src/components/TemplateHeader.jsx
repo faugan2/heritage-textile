@@ -239,7 +239,6 @@ export default function TemplateHeader() {
             </Link>
             <Link to="/publier" className="bottom-nav__item bottom-nav__item--publish" onClick={closeAll} aria-label="Publier">
               <span className="bottom-nav__publish"><i className="fa-solid fa-plus"></i></span>
-              <span>Publier</span>
             </Link>
             <Link to="/cart" className="bottom-nav__item" onClick={closeAll}>
               <span className="bottom-nav__icon">
