@@ -205,6 +205,20 @@ export default function TemplateHeader() {
                 <i className="fa-solid fa-plus"></i> Publier
               </Link>
             )}
+            {isAuthenticated && (
+              <button
+                className="icon-btn logout-desktop"
+                aria-label="Déconnexion"
+                title="Déconnexion"
+                onClick={async () => {
+                  closeAll()
+                  await logout()
+                  navigate('/login')
+                }}
+              >
+                <i className="fa-solid fa-right-from-bracket"></i>
+              </button>
+            )}
             <Link to="/cart" className="icon-btn cart" aria-label="Panier">
               <i className="fa-solid fa-cart-shopping"></i>
               <span className="cart__count">{getCartCount()}</span>

@@ -88,3 +88,11 @@
   .acct-hero__balance{align-self:stretch}
   .acct-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* Desktop: spread the sections across the full width */
+@media (min-width:993px){
+  .acct-section{margin-top:36px}
+  .acct-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:28px 16px}
+  .acct-item__icon{width:76px;height:76px;font-size:1.5rem}
+  .acct-item__label{font-size:.85rem}
+}

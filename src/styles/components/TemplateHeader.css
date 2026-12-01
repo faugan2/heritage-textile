@@ -176,5 +176,10 @@
 }
 
 /* Logout inside the burger drawer (logged-in users) */
-.nav__logout{display:flex;align-items:center;gap:10px;margin-top:16px;width:100%;padding:12px 16px;border-radius:10px;border:1px solid #f5c2c0;background:#fff;color:#b42318;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.nav__logout{display:none;align-items:center;gap:10px;margin-top:16px;width:100%;padding:12px 16px;border-radius:10px;border:1px solid #f5c2c0;background:#fff;color:#b42318;font:600 .95rem Poppins,sans-serif;cursor:pointer}
 .nav__logout:hover{background:#fdecec}
+
+/* Logout: drawer item on phones/tablets, header icon on desktop */
+@media (max-width:992px){ .nav__logout{display:flex} }
+.logout-desktop{display:none;color:#b42318}
+@media (min-width:993px){ .logout-desktop{display:grid} }
