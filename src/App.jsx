@@ -54,7 +54,7 @@ import { AdminUsersPage, AdminOrdersPage, AdminContentPage, AdminAnalyticsPage, 
 import AdminProductsPage from './pages/AdminProductsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import AdminLayout from './layouts/AdminLayout'
-import AdminTaxonomyPage from './pages/AdminTaxonomyPage'
+import { AdminCategoriesPage, AdminCountriesPage } from './pages/AdminTaxonomyPage'
 import AdminProductEditPage from './pages/AdminProductEditPage'
 
 // Pages - Info
@@ -223,7 +223,8 @@ function AppContent() {
           <Route path="products" element={<AdminProductsPage />} />
           <Route path="products/new" element={<PublishPage asAdmin />} />
           <Route path="products/:id/edit" element={<AdminProductEditPage />} />
-          <Route path="taxonomy" element={<AdminTaxonomyPage />} />
+          <Route path="categories" element={<AdminCategoriesPage />} />
+          <Route path="countries" element={<AdminCountriesPage />} />
           <Route path="users" element={<AdminUsersPage />} />
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="content" element={<AdminContentPage />} />

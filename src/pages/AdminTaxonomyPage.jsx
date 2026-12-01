@@ -102,7 +102,7 @@ function TaxonomyCard({ title, colName, defaults, hint }) {
         <input
           value={newName}
           onChange={e => setNewName(e.target.value)}
-          placeholder={`Ajouter ${title.toLowerCase() === 'pays' ? 'un pays' : 'une catégorie'}…`}
+          placeholder={`Ajouter ${colName === COUNTRIES_COL ? 'un pays' : 'une catégorie'}…`}
           aria-label="Nouvelle valeur"
         />
         <button className="adm-btn adm-btn--primary" type="submit" disabled={busyId === 'new' || !newName.trim()}>
@@ -113,27 +113,40 @@ function TaxonomyCard({ title, colName, defaults, hint }) {
   )
 }
 
-export default function AdminTaxonomyPage() {
+function TaxonomyPage({ title, intro, colName, defaults, hint }) {
   return (
     <div>
       <header className="adl-head">
-        <h1>Catégories & pays</h1>
-        <p>Les listes proposées aux artisans à la publication et les filtres de la boutique.</p>
+        <h1>{title}</h1>
+        <p>{intro}</p>
       </header>
       <div className="adl-tax">
-        <TaxonomyCard
-          title="Catégories"
-          colName={CATEGORIES_COL}
-          defaults={DEFAULT_CATEGORIES}
-          hint="Un seul niveau de catégories. Une catégorie désactivée n'apparaît plus dans le formulaire ni dans les filtres."
-        />
-        <TaxonomyCard
-          title="Pays"
-          colName={COUNTRIES_COL}
-          defaults={DEFAULT_COUNTRIES}
-          hint="Pays d'origine proposés lors de la publication d'un produit."
-        />
+        <TaxonomyCard title={title} colName={colName} defaults={defaults} hint={hint} />
       </div>
     </div>
+  )
+}
+
+export function AdminCategoriesPage() {
+  return (
+    <TaxonomyPage
+      title="Catégories"
+      intro="Les catégories proposées à la publication et dans les filtres de la boutique."
+      colName={CATEGORIES_COL}
+      defaults={DEFAULT_CATEGORIES}
+      hint="Un seul niveau de catégories. Une catégorie désactivée n'apparaît plus dans le formulaire ni dans les filtres."
+    />
+  )
+}
+
+export function AdminCountriesPage() {
+  return (
+    <TaxonomyPage
+      title="Pays"
+      intro="Les pays d'origine proposés lors de la publication d'un produit."
+      colName={COUNTRIES_COL}
+      defaults={DEFAULT_COUNTRIES}
+      hint="Un pays désactivé n'apparaît plus dans le formulaire de publication."
+    />
   )
 }
