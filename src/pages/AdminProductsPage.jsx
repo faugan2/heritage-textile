@@ -119,21 +119,24 @@ export default function AdminProductsPage() {
                       </button>
                     )}
                     {p.status !== 'rejected' && (
-                      <button className="adm-btn adm-btn--ghost adm-btn--sm" disabled={busyId === p.id}
+                      <button className="adm-btn adm-btn--ghost adm-btn--icon" disabled={busyId === p.id}
+                        title="Refuser" aria-label={`Refuser ${p.name}`}
                         onClick={() => act(p.id, () => setProductStatus(p.id, 'rejected'), 'Produit refusé.')}>
-                        Refuser
+                        <i className="fa-solid fa-ban"></i>
                       </button>
                     )}
-                    <Link to={`/admin/products/${p.id}/edit`} className="adm-btn adm-btn--ghost adm-btn--sm">
-                      Modifier
+                    <Link to={`/admin/products/${p.id}/edit`} className="adm-btn adm-btn--ghost adm-btn--icon"
+                      title="Modifier" aria-label={`Modifier ${p.name}`}>
+                      <i className="fa-solid fa-pen"></i>
                     </Link>
-                    <button className="adm-btn adm-btn--danger adm-btn--sm" disabled={busyId === p.id}
+                    <button className="adm-btn adm-btn--danger adm-btn--icon" disabled={busyId === p.id}
+                      title="Supprimer" aria-label={`Supprimer ${p.name}`}
                       onClick={() => {
                         if (window.confirm(`Supprimer définitivement « ${p.name} » ?`)) {
                           act(p.id, () => removeProduct(p.id), 'Produit supprimé.')
                         }
                       }}>
-                      Supprimer
+                      <i className="fa-solid fa-trash"></i>
                     </button>
                   </div>
                 </div>
