@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import '../styles/template/base.css'
 import '../styles/pages/Cart.css'
+import { formatPrice, parsePrice, itemPrice } from '../services/price'
 
 export default function CartPageV2() {
   const navigate = useNavigate()
@@ -9,12 +10,12 @@ export default function CartPageV2() {
   const cart = cartItems
 
   const subtotal = cart.reduce((sum, item) => {
-    const price = parseFloat(item.price.replace('€', ''))
+    const price = itemPrice(item)
     const quantity = item.quantity || 1
     return sum + price * quantity
   }, 0)
 
-  const shipping = subtotal > 50 ? 0 : 9.99
+  const shipping = subtotal > 30000 ? 0 : 6500
   const tax = subtotal * 0.15
   const total = subtotal + shipping + tax
 
@@ -67,7 +68,7 @@ export default function CartPageV2() {
 
                 <div className="cart-item__side">
                   <p className="cart-item__total">
-                    {(parseFloat(item.price.replace('€', '')) * (item.quantity || 1)).toFixed(2)}€
+                    {formatPrice((itemPrice(item) * (item.quantity || 1)))}
                   </p>
                   <button className="cart-remove" onClick={() => removeFromCart(item.id)} aria-label="Retirer du panier">
                     <i className="fa-solid fa-trash-can"></i>
@@ -87,22 +88,22 @@ export default function CartPageV2() {
 
           <div className="cart-row">
             <span>Articles ({cart.length})</span>
-            <b>{subtotal.toFixed(2)}€</b>
+            <b>{formatPrice(subtotal)}</b>
           </div>
           <div className="cart-row">
             <span>Livraison</span>
             <b className={shipping === 0 ? 'is-free' : ''}>
-              {shipping === 0 ? 'Gratuite' : `${shipping.toFixed(2)}€`}
+              {shipping === 0 ? 'Gratuite' : `${formatPrice(shipping)}`}
             </b>
           </div>
           <div className="cart-row">
             <span>Taxes</span>
-            <b>{tax.toFixed(2)}€</b>
+            <b>{formatPrice(tax)}</b>
           </div>
 
           <div className="cart-total">
             <span>Total</span>
-            <strong>{total.toFixed(2)}€</strong>
+            <strong>{formatPrice(total)}</strong>
           </div>
 
           <button className="btn btn--yellow" onClick={() => navigate('/checkout')}>
@@ -122,7 +123,7 @@ export default function CartPageV2() {
 
           <div className="cart-note">
             <i className="fa-solid fa-circle-check"></i>
-            <span>Livraison gratuite à partir de 50€</span>
+            <span>Livraison gratuite à partir de 30 000 F CFA</span>
           </div>
         </aside>
       </div>

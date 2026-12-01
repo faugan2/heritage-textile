@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import DigitalPassport from '../components/DigitalPassport'
-import { allProducts } from '../data/products'
+import { useApprovedProducts } from '../hooks/useProducts'
+import { formatPrice } from '../services/price'
 import { useCart } from '../context/CartContext'
 import { useFavorites } from '../context/FavoritesContext'
 import '../styles/template/base.css'
@@ -24,6 +25,7 @@ const NOT_FOUND = {
 }
 
 export default function ProductDetailPage() {
+  const { products: allProducts } = useApprovedProducts()
   const { id } = useParams()
   const navigate = useNavigate()
   const { addToCart, isInCart } = useCart()
@@ -32,19 +34,19 @@ export default function ProductDetailPage() {
   const [selectedImage, setSelectedImage] = useState(0)
   const [justAdded, setJustAdded] = useState(false)
 
-  const product = allProducts.find(p => p.id === parseInt(id)) || { ...NOT_FOUND, id: parseInt(id) }
+  const product = allProducts.find(p => String(p.id) === String(id)) || { ...NOT_FOUND, id }
 
   const relatedIds = product.relatedProducts.length > 0
     ? product.relatedProducts
     : allProducts.filter(p => p.id !== product.id).slice(0, 3).map(p => p.id)
-  const related = relatedIds.map(rid => allProducts.find(p => p.id === rid)).filter(Boolean)
+  const related = relatedIds.map(rid => allProducts.find(p => String(p.id) === String(rid))).filter(Boolean)
 
   useEffect(() => {
     setSelectedImage(0)
     setQuantity(1)
   }, [id])
 
-  const unitPrice = product.priceNum ?? product.price
+  const unitPrice = product.priceNum ?? 0
   const isFav = isFavorite(product.id)
 
   const inCart = isInCart(product.id)
@@ -56,7 +58,8 @@ export default function ProductDetailPage() {
       addToCart({
         id: product.id,
         name: product.name,
-        price: `${unitPrice.toFixed(2)}€`,
+        price: formatPrice(unitPrice),
+        priceNum: unitPrice,
         image: product.image
       })
     }
@@ -79,7 +82,8 @@ export default function ProductDetailPage() {
                 onClick={() => toggleFavorite({
                   id: product.id,
                   name: product.name,
-                  price: `${unitPrice.toFixed(2)}€`,
+                  price: formatPrice(unitPrice),
+        priceNum: unitPrice,
                   image: product.image
                 })}
               >
@@ -119,7 +123,7 @@ export default function ProductDetailPage() {
               <span>({product.reviews} avis)</span>
             </div>
 
-            <p className="pdp-price">{unitPrice.toFixed(2)}€</p>
+            <p className="pdp-price">{formatPrice(unitPrice)}</p>
 
             <p className="pdp-desc">{product.description}</p>
             <p className="pdp-desc-long">{product.fullDescription}</p>

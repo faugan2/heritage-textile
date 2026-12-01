@@ -50,7 +50,8 @@ import { ArtisanProductsPage, ArtisanOrdersPage, ArtisanStatsPage, ArtisanPayout
 
 // Pages - Admin
 import AdminDashboardPage from './pages/AdminDashboardPage'
-import { AdminUsersPage, AdminProductsPage, AdminOrdersPage, AdminContentPage, AdminAnalyticsPage, AdminSecurityPage } from './pages/AdminSubPages'
+import { AdminUsersPage, AdminOrdersPage, AdminContentPage, AdminAnalyticsPage, AdminSecurityPage } from './pages/AdminSubPages'
+import AdminProductsPage from './pages/AdminProductsPage'
 
 // Pages - Info
 import AboutPage from './pages/AboutPage'
@@ -170,7 +171,8 @@ function AppContent() {
           {/* Admin Dashboard */}
           <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           <Route path="/admin/users" element={<AdminUsersPage />} />
-          <Route path="/admin/products" element={<AdminProductsPage />} />
+          <Route path="/admin/products" element={<ProtectedRoute requiredRole="admin"><AdminProductsPage /></ProtectedRoute>} />
+          <Route path="/admin/products/new" element={<ProtectedRoute requiredRole="admin"><PublishPage asAdmin /></ProtectedRoute>} />
           <Route path="/admin/orders" element={<AdminOrdersPage />} />
           <Route path="/admin/content" element={<AdminContentPage />} />
           <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />

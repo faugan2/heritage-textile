@@ -1,16 +1,18 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
-import { allProducts } from '../data/products'
+import { useApprovedProducts } from '../hooks/useProducts'
+import { formatPrice } from '../services/price'
 import '../styles/template/base.css'
 import '../styles/components/ProductCard.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/Search.css'
 
 const PRICE_MIN = 0
-const PRICE_MAX = 200
+const PRICE_MAX = 150000
 
 export default function SearchPage() {
+  const { products: allProducts } = useApprovedProducts()
   const [searchParams] = useSearchParams()
   const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '')
   const [minPrice, setMinPrice] = useState('')
@@ -33,7 +35,7 @@ export default function SearchPage() {
       const matchesPrice = p.priceNum >= min && p.priceNum <= max
       return matchesTerm && matchesPrice
     })
-  }, [searchTerm, minPrice, maxPrice])
+  }, [allProducts, searchTerm, minPrice, maxPrice])
 
   const reset = () => {
     setSearchTerm('')
@@ -72,11 +74,11 @@ export default function SearchPage() {
             <div className="price-fields">
               <label>
                 Min
-                <input type="number" min="0" placeholder="0 €" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} />
+                <input type="number" min="0" placeholder="0 F CFA" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} />
               </label>
               <label>
                 Max
-                <input type="number" min="0" placeholder="200 €" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} />
+                <input type="number" min="0" placeholder="150000 F CFA" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} />
               </label>
             </div>
           </div>

@@ -5,10 +5,11 @@ import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/Account.css'
 import '../styles/pages/Checkout.css'
+import { formatPrice, parsePrice, itemPrice } from '../services/price'
 
 const getPriceAsNumber = (price) => {
   if (typeof price === 'string') {
-    return parseFloat(price.replace('€', '').trim())
+    return parsePrice(price)
   }
   return parseFloat(price)
 }
@@ -27,7 +28,7 @@ export default function PaymentPage() {
   const [isProcessing, setIsProcessing] = useState(false)
 
   const subtotal = cartItems.reduce((sum, item) => sum + getPriceAsNumber(item.price) * item.quantity, 0)
-  const shipping = 10.00
+  const shipping = 6500
   const tax = subtotal * 0.1
   const baseTotal = subtotal + shipping + tax
 
@@ -120,16 +121,16 @@ export default function PaymentPage() {
           {cartItems.map(item => (
             <div key={item.id} className="summary__item">
               <span>{item.name} × {item.quantity}</span>
-              <b>{(getPriceAsNumber(item.price) * item.quantity).toFixed(2)} €</b>
+              <b>{formatPrice((getPriceAsNumber(item.price) * item.quantity))}</b>
             </div>
           ))}
-          <div className="summary__row" style={{ marginTop: 12 }}><span>Sous-total</span><b>{subtotal.toFixed(2)} €</b></div>
-          <div className="summary__row"><span>Livraison</span><b>{shipping.toFixed(2)} €</b></div>
-          <div className="summary__row"><span>Taxe</span><b>{tax.toFixed(2)} €</b></div>
+          <div className="summary__row" style={{ marginTop: 12 }}><span>Sous-total</span><b>{formatPrice(subtotal)}</b></div>
+          <div className="summary__row"><span>Livraison</span><b>{formatPrice(shipping)}</b></div>
+          <div className="summary__row"><span>Taxe</span><b>{formatPrice(tax)}</b></div>
           {transactionFees > 0 && (
-            <div className="summary__row"><span>Frais de transaction</span><b>+{transactionFees.toFixed(2)} €</b></div>
+            <div className="summary__row"><span>Frais de transaction</span><b>+{formatPrice(transactionFees)}</b></div>
           )}
-          <div className="summary__total"><span>Total</span><strong>{total.toFixed(2)} €</strong></div>
+          <div className="summary__total"><span>Total</span><strong>{formatPrice(total)}</strong></div>
           <button className="btn btn--yellow" onClick={handlePayment} disabled={!selectedMethod || isProcessing}>
             {isProcessing ? 'Traitement…' : 'Procéder au paiement'} <i className="fa-solid fa-arrow-right ico"></i>
           </button>

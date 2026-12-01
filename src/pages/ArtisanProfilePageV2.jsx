@@ -1,6 +1,7 @@
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { getArtisan } from '../data/artisans'
-import { allProducts } from '../data/products'
+import { useApprovedProducts } from '../hooks/useProducts'
+import { formatPrice } from '../services/price'
 import ProductCard from '../components/ProductCard'
 import '../styles/template/base.css'
 import '../styles/pages/Products.css'
@@ -8,6 +9,7 @@ import '../styles/pages/Creators.css'
 import '../styles/pages/ArtisanProfile.css'
 
 export default function ArtisanProfilePageV2() {
+  const { products: allProducts } = useApprovedProducts()
   const { id } = useParams()
   const navigate = useNavigate()
   const artisan = getArtisan(parseInt(id))

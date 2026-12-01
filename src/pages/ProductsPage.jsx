@@ -1,19 +1,23 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams, useParams, useNavigate, useLocation } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
-import { allProducts } from '../data/products'
+import { useApprovedProducts } from '../hooks/useProducts'
+import { formatPrice } from '../services/price'
 import '../styles/template/base.css'
 import '../styles/components/ProductCard.css'
 import '../styles/pages/Products.css'
 
+const PRICE_MAX = 150000
+
 export default function ProductsPage() {
+  const { products: allProducts } = useApprovedProducts()
   const [searchParams] = useSearchParams()
   const { subcategory } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
   const categoryParam = location.pathname.split('/')[1]
   const [selectedCategory, setSelectedCategory] = useState('Tous')
-  const [priceRange, setPriceRange] = useState([0, 200])
+  const [priceRange, setPriceRange] = useState([0, PRICE_MAX])
   const [sortBy, setSortBy] = useState('popular')
   const [showMobileFilters, setShowMobileFilters] = useState(false)
 
@@ -43,7 +47,7 @@ export default function ProductsPage() {
 
 
   const categories = ['Tous', 'Pagnes', 'Tissus', 'Vêtements', 'Accessoires']
-  const hasActiveFilters = selectedCategory !== 'Tous' || priceRange[0] > 0 || priceRange[1] < 200
+  const hasActiveFilters = selectedCategory !== 'Tous' || priceRange[0] > 0 || priceRange[1] < PRICE_MAX
 
   const filteredProducts = useMemo(() => {
     let filtered = allProducts
@@ -67,14 +71,14 @@ export default function ProductsPage() {
     }
 
     return filtered
-  }, [selectedCategory, priceRange, sortBy, subcategory])
+  }, [allProducts, selectedCategory, priceRange, sortBy, subcategory])
 
   const handleResetFilters = () => {
     if (subcategory) {
-      setPriceRange([0, 200])
+      setPriceRange([0, PRICE_MAX])
     } else {
       setSelectedCategory('Tous')
-      setPriceRange([0, 200])
+      setPriceRange([0, PRICE_MAX])
       setSortBy('popular')
     }
   }
@@ -101,19 +105,19 @@ export default function ProductsPage() {
       <div className="filter-card">
         <h3 className="filter-title">Prix</h3>
         <div className="range-group">
-          <label>Min <span>{priceRange[0]}€</span></label>
+          <label>Min <span>{formatPrice(priceRange[0])}</span></label>
           <input
             type="range"
             min="0"
-            max="200"
+            max={PRICE_MAX} step="1000"
             value={priceRange[0]}
             onChange={(e) => setPriceRange([parseInt(e.target.value), priceRange[1]])}
           />
-          <label>Max <span>{priceRange[1]}€</span></label>
+          <label>Max <span>{formatPrice(priceRange[1])}</span></label>
           <input
             type="range"
             min="0"
-            max="200"
+            max={PRICE_MAX} step="1000"
             value={priceRange[1]}
             onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
           />

@@ -14,7 +14,7 @@ const EMPTY = { title: '', category: '', price: '', quantity: '1', country: '', 
 const MAX_PHOTOS = 5
 const MAX_SIZE_MB = 5
 
-export default function PublishPage() {
+export default function PublishPage({ asAdmin = false }) {
   const { user } = useAuth()
   const [form, setForm] = useState(EMPTY)
   const [errors, setErrors] = useState({})
@@ -87,7 +87,8 @@ export default function PublishPage() {
         description: form.description.trim(),
         ownerUid: user?.uid || null,
         ownerEmail: user?.email || null,
-        status: 'pending',
+        status: asAdmin ? 'approved' : 'pending',
+        ownerName: user?.displayName || null,
         createdAt: serverTimestamp(),
       })
       photos.forEach(p => URL.revokeObjectURL(p.preview))
@@ -125,8 +126,8 @@ export default function PublishPage() {
     <div className="publish">
       <div className="container">
         <header className="publish__head">
-          <h1>Publier un textile</h1>
-          <p>Ajoutez une création à la boutique VPTT. Toute publication est vérifiée avant d’apparaître.</p>
+          <h1>{asAdmin ? 'Ajouter un produit' : 'Publier un textile'}</h1>
+          <p>{asAdmin ? 'Ce produit sera publié directement dans la boutique.' : 'Ajoutez une création à la boutique VPTT. Toute publication est vérifiée avant d’apparaître.'}</p>
         </header>
 
         <form className="publish__form" onSubmit={handleSubmit} noValidate>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { allProducts } from '../data/products'
+import { useApprovedProducts } from '../hooks/useProducts'
+import { formatPrice } from '../services/price'
 import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/AI.css'
@@ -14,13 +15,15 @@ const STYLES = [
 ]
 
 // Scores de correspondance indicatifs, en attendant le moteur de recommandation
-const RECOMMENDATIONS = allProducts.slice(0, 6).map((p, idx) => ({
+const buildRecommendations = (list) => list.slice(0, 6).map((p, idx) => ({
   ...p,
   match: 95 - idx * 3,
   reason: ['Parfait pour votre style élégant', 'Motifs traditionnels appréciés', 'Couleurs de votre gamme préférée', 'Style moderne et intemporel', 'Motifs géométriques variés', 'Qualité supérieure recommandée'][idx]
 }))
 
 export default function RecommendationsPage() {
+  const { products: allProducts } = useApprovedProducts()
+  const RECOMMENDATIONS = buildRecommendations(allProducts)
   const navigate = useNavigate()
   const [selectedStyle, setSelectedStyle] = useState('elegant')
 

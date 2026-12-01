@@ -6,6 +6,7 @@ import { db } from '../config/firebase'
 import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/Account.css'
+import { formatPrice, parsePrice, itemPrice } from '../services/price'
 
 const STATUS = {
   pending: { label: 'En attente', icon: 'fa-clock', cls: '' },
@@ -70,7 +71,7 @@ export default function OrdersPage() {
                 </div>
                 <div className="order-grid">
                   <div><span>Date</span><b>{order.createdAt ? new Date(order.createdAt).toLocaleDateString('fr-FR') : 'N/A'}</b></div>
-                  <div><span>Montant</span><b>{order.total ? `${order.total} €` : 'N/A'}</b></div>
+                  <div><span>Montant</span><b>{order.total ? (typeof order.total === 'number' ? formatPrice(order.total) : order.total) : 'N/A'}</b></div>
                   <div><span>Articles</span><b>{order.itemCount || 0}</b></div>
                   <div><span>Livraison</span><b>{order.shipping || 'N/A'}</b></div>
                 </div>

@@ -1,0 +1,33 @@
+.adm-products{background:#fff;padding:32px 0 64px}
+.adm-products__head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.adm-tag{display:inline-block;background:var(--yellow);color:var(--navy);font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.05em}
+.adm-products h1{font-size:1.7rem;font-weight:800;color:var(--navy);margin:8px 0 4px}
+.adm-products__head p{color:var(--muted);margin:0}
+.adm-products__actions{display:flex;gap:10px;flex-wrap:wrap}
+.adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:999px;border:1px solid transparent;font:600 .9rem Poppins,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.adm-btn:disabled{opacity:.5;cursor:not-allowed}
+.adm-btn--primary{background:var(--green);color:#fff}
+.adm-btn--ghost{background:#fff;color:var(--green);border-color:var(--green)}
+.adm-btn--danger{background:#fff;color:#b42318;border-color:#f5c2c0}
+.adm-btn--sm{padding:7px 14px;font-size:.8rem}
+.adm-message{background:var(--cream);border:1px solid #f7e5bb;color:var(--navy);padding:10px 14px;border-radius:10px;margin:0 0 16px}
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.adm-tab{background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:600 .85rem Poppins,sans-serif;color:var(--navy);cursor:pointer}
+.adm-tab span{background:var(--green-light);color:var(--green);border-radius:999px;padding:1px 8px;margin-left:4px;font-size:.75rem}
+.adm-tab.is-active{background:var(--yellow);border-color:var(--yellow)}
+.adm-tab.is-active span{background:#fff}
+.adm-empty{color:var(--muted);padding:30px 0}
+.adm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.adm-card{display:flex;gap:14px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:0 4px 14px rgba(20,33,90,.04)}
+.adm-card__img{width:96px;height:96px;flex-shrink:0;border-radius:12px;overflow:hidden;background:var(--green-light);display:grid;place-items:center}
+.adm-card__img img{width:100%;height:100%;object-fit:cover}
+.adm-card__img span{font-size:.7rem;color:var(--muted);text-align:center;padding:6px}
+.adm-card__body{min-width:0;flex:1}
+.adm-card__title{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.adm-card__title h3{font-size:1rem;font-weight:700;color:var(--navy);margin:0}
+.adm-card__meta{font-size:.78rem;color:var(--muted);margin:3px 0 0;overflow-wrap:anywhere}
+.adm-card__actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.adm-status{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.adm-status--pending{background:var(--cream);color:#8a5a00}
+.adm-status--approved{background:var(--green-light);color:var(--green)}
+.adm-status--rejected{background:#fdecec;color:#b42318}

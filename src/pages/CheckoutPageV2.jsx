@@ -5,6 +5,7 @@ import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/Account.css'
 import '../styles/pages/Checkout.css'
+import { formatPrice, parsePrice, itemPrice } from '../services/price'
 
 const PAYMENTS = [
   { value: 'card', label: 'Carte bancaire', detail: 'Visa, Mastercard, American Express', icon: 'fa-credit-card' },
@@ -22,8 +23,8 @@ export default function CheckoutPageV2() {
   })
   const [orderNumber, setOrderNumber] = useState(null)
 
-  const subtotal = cart.reduce((sum, item) => sum + parseFloat(item.price.replace('€', '')) * (item.quantity || 1), 0)
-  const shipping = subtotal > 50 ? 0 : 9.99
+  const subtotal = cart.reduce((sum, item) => sum + itemPrice(item) * (item.quantity || 1), 0)
+  const shipping = subtotal > 30000 ? 0 : 6500
   const tax = subtotal * 0.15
   const total = subtotal + shipping + tax
 
@@ -117,13 +118,13 @@ export default function CheckoutPageV2() {
           {cart.map((item, idx) => (
             <div key={idx} className="summary__item">
               <span>{item.name} × {item.quantity || 1}</span>
-              <b>{(parseFloat(item.price.replace('€', '')) * (item.quantity || 1)).toFixed(2)} €</b>
+              <b>{formatPrice((itemPrice(item) * (item.quantity || 1)))}</b>
             </div>
           ))}
-          <div className="summary__row" style={{ marginTop: 12 }}><span>Sous-total</span><b>{subtotal.toFixed(2)} €</b></div>
-          <div className="summary__row"><span>Livraison</span><b className={shipping === 0 ? 'is-free' : ''}>{shipping === 0 ? 'Gratuite' : `${shipping.toFixed(2)} €`}</b></div>
-          <div className="summary__row"><span>Taxes</span><b>{tax.toFixed(2)} €</b></div>
-          <div className="summary__total"><span>Total</span><strong>{total.toFixed(2)} €</strong></div>
+          <div className="summary__row" style={{ marginTop: 12 }}><span>Sous-total</span><b>{formatPrice(subtotal)}</b></div>
+          <div className="summary__row"><span>Livraison</span><b className={shipping === 0 ? 'is-free' : ''}>{shipping === 0 ? 'Gratuite' : `${formatPrice(shipping)}`}</b></div>
+          <div className="summary__row"><span>Taxes</span><b>{formatPrice(tax)}</b></div>
+          <div className="summary__total"><span>Total</span><strong>{formatPrice(total)}</strong></div>
           <div className="summary__secure"><i className="fa-solid fa-lock"></i> Paiement sécurisé par SSL</div>
         </aside>
       </div>

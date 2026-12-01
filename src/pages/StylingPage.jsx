@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { allProducts } from '../data/products'
+import { useApprovedProducts } from '../hooks/useProducts'
+import { formatPrice } from '../services/price'
 import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/AI.css'
@@ -27,9 +28,9 @@ const SKIN_TONES = [
 ]
 
 const BUDGETS = [
-  { id: 'low', label: 'Moins de 50 €' },
-  { id: 'mid', label: '50 à 100 €' },
-  { id: 'high', label: 'Plus de 100 €' }
+  { id: 'low', label: 'Moins de 30 000 F CFA' },
+  { id: 'mid', label: '30 000 à 65 000 F CFA' },
+  { id: 'high', label: 'Plus de 65 000 F CFA' }
 ]
 
 const RECOMMENDATIONS = {
@@ -42,6 +43,7 @@ const RECOMMENDATIONS = {
 const EMPTY_PREFERENCES = { occasion: null, bodyType: null, skinTone: null, budget: null }
 
 export default function StylingPage() {
+  const { products: allProducts } = useApprovedProducts()
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [preferences, setPreferences] = useState(EMPTY_PREFERENCES)

@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
+import { itemPrice } from '../services/price'
 
 const CartContext = createContext()
 
@@ -56,12 +57,7 @@ export function CartProvider({ children }) {
   }
 
   const getCartTotal = () => {
-    return cartItems.reduce((total, item) => {
-      const price = typeof item.price === 'string'
-        ? parseFloat(item.price.replace('€', ''))
-        : item.price
-      return total + (price * item.quantity)
-    }, 0)
+    return cartItems.reduce((total, item) => total + (itemPrice(item) * item.quantity), 0)
   }
 
   const isInCart = (productId) => {
