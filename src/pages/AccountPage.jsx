@@ -4,39 +4,69 @@ import { useAuth } from '../context/AuthContext'
 import { doc, getDoc } from 'firebase/firestore'
 import { db } from '../config/firebase'
 import '../styles/template/base.css'
-import '../styles/pages/Products.css'
 import '../styles/pages/Account.css'
 
-const MENU = [
-  { icon: 'fa-user', label: 'Profil', description: 'Gérez vos informations personnelles', href: '/account/profile' },
-  { icon: 'fa-box', label: 'Mes commandes', description: 'Historique et suivi de vos commandes', href: '/account/orders' },
-  { icon: 'fa-heart', label: 'Mes favoris', description: 'Articles que vous avez sauvegardés', href: '/favorites' },
-  { icon: 'fa-gear', label: 'Paramètres', description: 'Préférences et sécurité', href: '/account/settings' }
+// Sections mirror the approved mockup. `artisanOnly` items show only for artisan accounts.
+const SECTIONS = [
+  {
+    title: 'Boutique & commandes',
+    items: [
+      { icon: 'fa-user', label: 'Mon profil', to: '/account/profile' },
+      { icon: 'fa-store', label: 'Ma boutique', to: '/artisan/dashboard', artisanOnly: true },
+      { icon: 'fa-chart-column', label: 'Mes ventes', to: '/artisan/orders', artisanOnly: true },
+      { icon: 'fa-box', label: 'Mes commandes', to: '/account/orders' },
+      { icon: 'fa-heart', label: 'Favoris', to: '/favorites' }
+    ]
+  },
+  {
+    title: 'Services & informations',
+    items: [
+      { icon: 'fa-file-lines', label: 'Conditions', to: '/terms' },
+      { icon: 'fa-circle-question', label: 'Aide & FAQ', to: '/faq' },
+      { icon: 'fa-handshake', label: 'Partenariats', to: '/partnerships' }
+    ]
+  },
+  {
+    title: 'Communauté & opportunités',
+    items: [
+      { icon: 'fa-bullhorn', label: 'Publicité', to: '/boutiques-publicite' },
+      { icon: 'fa-chart-line', label: 'Investisseurs', to: '/investors' },
+      { icon: 'fa-graduation-cap', label: 'Académie textile', to: '/academy' },
+      { icon: 'fa-language', label: 'Langues', to: '/account/settings' }
+    ]
+  }
 ]
 
+function initialsOf(name) {
+  const parts = (name || '').trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return '?'
+  return parts.slice(0, 2).map(p => p[0].toUpperCase()).join('')
+}
+
 export default function AccountPage() {
-  const { user, logout } = useAuth()
+  const { user, userRole, logout } = useAuth()
   const navigate = useNavigate()
   const [userData, setUserData] = useState(null)
-  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const fetchUserData = async () => {
-      if (user) {
-        try {
-          const userDoc = await getDoc(doc(db, 'her_users', user.uid))
-          if (userDoc.exists()) {
-            setUserData(userDoc.data())
-          }
-        } catch (error) {
-          console.error('Error fetching user data:', error)
-        }
+    let active = true
+    const load = async () => {
+      if (!user) return
+      try {
+        const snap = await getDoc(doc(db, 'her_users', user.uid))
+        if (active && snap.exists()) setUserData(snap.data())
+      } catch (error) {
+        console.error('Error fetching user data:', error)
       }
-      setLoading(false)
     }
-
-    fetchUserData()
+    load()
+    return () => { active = false }
   }, [user])
+
+  const name = userData?.displayName || user?.displayName || user?.email?.split('@')[0] || 'Utilisateur'
+  const balance = userData?.walletBalance ?? 0
+  const isArtisan = userRole === 'artisan'
+  const isMember = Boolean(userData)
 
   const handleLogout = async () => {
     await logout()
@@ -44,51 +74,57 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <section className="page-hero">
-        <div className="container">
-          <span className="tag">MON COMPTE</span>
-          <h1>Bienvenue sur votre espace</h1>
-          <div className="page-hero__rule"></div>
-          <p>Gérez vos informations, vos commandes et vos préférences</p>
-        </div>
-      </section>
-
+    <div className="acct">
       <div className="container">
-        <div className="acc-menu">
-          {MENU.map((item, idx) => (
-            <Link key={idx} to={item.href} className="acc-tile">
-              <span className="acc-tile__icon"><i className={`fa-solid ${item.icon}`}></i></span>
-              <div>
-                <h3>{item.label}</h3>
-                <p>{item.description}</p>
-              </div>
-              <i className="fa-solid fa-arrow-right acc-tile__arrow"></i>
-            </Link>
-          ))}
+        <section className="acct-hero">
+          <div className="acct-hero__who">
+            <div className="acct-hero__avatar">{initialsOf(name)}</div>
+            <div>
+              <p className="acct-hero__hi">Bonjour !</p>
+              <h1>{name}</h1>
+              <p className="acct-hero__tag">Ensemble pour la valorisation de notre patrimoine textile !</p>
+              {isMember && <span className="acct-badge"><i className="fa-solid fa-circle-check"></i> Membre actif</span>}
+            </div>
+          </div>
+          <div className="acct-hero__balance">
+            <span>Solde disponible</span>
+            <strong>{balance.toLocaleString('fr-FR')} F CFA</strong>
+          </div>
+        </section>
+
+        <div className="acct-quick">
+          <Link to="/wallet" className="acct-quick__btn acct-quick__btn--primary">
+            <span><i className="fa-solid fa-wallet"></i> Portefeuille</span>
+            <i className="fa-solid fa-chevron-right"></i>
+          </Link>
+          <Link to="/account/settings" className="acct-quick__btn">
+            <span><i className="fa-solid fa-globe"></i> Langue</span>
+            <i className="fa-solid fa-chevron-right"></i>
+          </Link>
         </div>
+
+        {SECTIONS.map(section => {
+          const items = section.items.filter(i => !i.artisanOnly || isArtisan)
+          return (
+            <section key={section.title} className="acct-section">
+              <h2>{section.title}</h2>
+              <div className="acct-grid">
+                {items.map(item => (
+                  <Link key={item.label} to={item.to} className="acct-item">
+                    <span className="acct-item__icon"><i className={`fa-solid ${item.icon}`}></i></span>
+                    <span className="acct-item__label">{item.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )
+        })}
 
         <div className="acc-logout">
           <button onClick={handleLogout}>
             <i className="fa-solid fa-right-from-bracket"></i> Déconnexion
           </button>
         </div>
-
-        <section className="acc-info">
-          <h2>Informations du compte</h2>
-          {loading ? (
-            <p className="acc-info__state">Chargement des données…</p>
-          ) : userData ? (
-            <div className="acc-info__grid">
-              <div><span>E-mail</span><b>{userData.email || user?.email}</b></div>
-              <div><span>Nom</span><b>{userData.displayName || 'Non défini'}</b></div>
-              <div><span>Membre depuis</span><b>{userData.createdAt ? new Date(userData.createdAt).toLocaleDateString('fr-FR') : 'Non disponible'}</b></div>
-              <div><span>Rôle</span><b>{userData.role === 'user' ? 'Client' : userData.role}</b></div>
-            </div>
-          ) : (
-            <p className="acc-info__state">Impossible de charger les données.</p>
-          )}
-        </section>
       </div>
     </div>
   )
