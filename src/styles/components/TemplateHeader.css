@@ -132,7 +132,7 @@
 .mega__close:hover{background:#e4e8f0}
 
 /* Central "Publier" button, logged-in mobile nav only */
-.bottom-nav__item--publish{position:relative;top:-14px;flex:1}
+.bottom-nav__item--publish{position:relative;top:0;flex:1;justify-content:center;gap:0}
 .bottom-nav__publish{width:56px;height:56px;border-radius:50%;background:#8b0878;color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(139,8,120,.35);font-size:1.3rem}
 
 /* Desktop "Publier" button, logged-in users only (hidden on phones; bottom nav used there) */
@@ -156,3 +156,6 @@
   .btn-plus .plus-label,
   .btn-plus .ico{display:none}
 }
+
+/* Publier circle centred vertically in the 64px bottom bar */
+@media (max-width:600px){ .bottom-nav__item--publish{padding:0} .bottom-nav__publish{margin:0 auto} }
