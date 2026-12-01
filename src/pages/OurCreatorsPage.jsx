@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
-import { artisans } from '../data/artisans'
+import { useArtisans } from '../hooks/useArtisans'
 import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/Creators.css'
 
 export default function OurCreatorsPage() {
+  const { artisans } = useArtisans({ completeOnly: true })
+
   return (
     <div className="min-h-screen bg-white">
       <section className="page-hero">

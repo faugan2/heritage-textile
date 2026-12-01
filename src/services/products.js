@@ -33,6 +33,7 @@ export function toProduct(id, d) {
     relatedProducts: Array.isArray(d.relatedProducts) ? d.relatedProducts : [],
     status: d.status || 'pending',
     ownerEmail: d.ownerEmail || null,
+    ownerUid: d.ownerUid || null,
     createdAt: d.createdAt?.toMillis ? d.createdAt.toMillis() : 0,
   }
 }

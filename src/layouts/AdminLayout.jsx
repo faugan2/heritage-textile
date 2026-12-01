@@ -9,6 +9,7 @@ const NAV = [
   { to: '/admin/products', label: 'Produits', icon: 'fa-box-open', pendingBadge: true },
   { to: '/admin/categories', label: 'Catégories', icon: 'fa-tags' },
   { to: '/admin/countries', label: 'Pays', icon: 'fa-globe' },
+  { to: '/admin/artisans', label: 'Artisans', icon: 'fa-user-tie' },
   { to: '/admin/users', label: 'Utilisateurs', icon: 'fa-users' },
   { to: '/admin/orders', label: 'Commandes', icon: 'fa-receipt' },
   { to: '/admin/content', label: 'Contenu', icon: 'fa-file-lines' },

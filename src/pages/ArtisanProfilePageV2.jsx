@@ -1,5 +1,5 @@
 import { useParams, useNavigate, Link } from 'react-router-dom'
-import { getArtisan } from '../data/artisans'
+import { useArtisans } from '../hooks/useArtisans'
 import { useApprovedProducts } from '../hooks/useProducts'
 import { formatPrice } from '../services/price'
 import ProductCard from '../components/ProductCard'
@@ -10,9 +10,14 @@ import '../styles/pages/ArtisanProfile.css'
 
 export default function ArtisanProfilePageV2() {
   const { products: allProducts } = useApprovedProducts()
+  const { artisans, loading } = useArtisans({ completeOnly: true })
   const { id } = useParams()
   const navigate = useNavigate()
-  const artisan = getArtisan(parseInt(id))
+  const artisan = artisans.find(a => a.id === id)
+
+  if (loading && !artisan) {
+    return <div className="container artisan-missing"><p>Chargement…</p></div>
+  }
 
   if (!artisan) {
     return (
@@ -26,8 +31,12 @@ export default function ArtisanProfilePageV2() {
     )
   }
 
-  const products = allProducts.filter(p => p.artisanId === artisan.id)
-  const yearsActive = new Date().getFullYear() - artisan.founded
+  // Produits de l'artisan : fiche de base (artisanId) ou compte lié (ownerUid)
+  const products = allProducts.filter(p =>
+    (artisan.legacyId != null && p.artisanId === artisan.legacyId) ||
+    (artisan.userId && p.ownerUid === artisan.userId)
+  )
+  const yearsActive = artisan.founded ? new Date().getFullYear() - artisan.founded : null
 
   return (
     <div className="min-h-screen bg-white">
@@ -72,7 +81,7 @@ export default function ArtisanProfilePageV2() {
                   <span>Abonnés</span>
                 </div>
                 <div>
-                  <b>{yearsActive}</b>
+                  <b>{yearsActive ?? '—'}</b>
                   <span>Années d'activité</span>
                 </div>
               </div>
@@ -96,7 +105,7 @@ export default function ArtisanProfilePageV2() {
           <div>
             <h2 className="section-heading">Certifications</h2>
             <ul className="artisan-certs">
-              {artisan.certifications.map((cert, idx) => (
+              {(artisan.certifications || []).map((cert, idx) => (
                 <li key={idx}>
                   <i className="fa-solid fa-circle-check"></i> {cert}
                 </li>
@@ -109,7 +118,7 @@ export default function ArtisanProfilePageV2() {
       <section className="container artisan-section">
         <h2 className="section-heading">Impact &amp; statistiques</h2>
         <div className="artisan-stats">
-          {artisan.stats.map((stat, idx) => (
+          {(artisan.stats || []).map((stat, idx) => (
             <div key={idx} className="artisan-stat">
               <b>{stat.value}</b>
               <span>{stat.label}</span>

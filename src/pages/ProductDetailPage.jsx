@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import DigitalPassport from '../components/DigitalPassport'
 import { useApprovedProducts } from '../hooks/useProducts'
 import { useCountryFlags } from '../hooks/useTaxonomy'
+import { useArtisans } from '../hooks/useArtisans'
 import { formatPrice } from '../services/price'
 import { useCart } from '../context/CartContext'
 import { useFavorites } from '../context/FavoritesContext'
@@ -37,6 +38,12 @@ export default function ProductDetailPage() {
   const [justAdded, setJustAdded] = useState(false)
 
   const product = allProducts.find(p => String(p.id) === String(id)) || { ...NOT_FOUND, id }
+  const { artisans: allArtisans } = useArtisans({ completeOnly: true })
+  // Fiche artisan liée au produit : fiche de base (artisanId) ou compte lié (ownerUid)
+  const linkedArtisan = allArtisans.find(a =>
+    (a.legacyId != null && product.artisanId === a.legacyId) ||
+    (a.userId && product.ownerUid === a.userId)
+  )
 
   const relatedIds = product.relatedProducts.length > 0
     ? product.relatedProducts
@@ -140,8 +147,8 @@ export default function ProductDetailPage() {
                 )}
                 <i className="fa-solid fa-location-dot"></i> {product.artisanCountry}
               </p>
-              {product.artisanId && (
-                <button className="pdp-artisan__link" onClick={() => navigate(`/artisan/${product.artisanId}`)}>
+              {linkedArtisan && (
+                <button className="pdp-artisan__link" onClick={() => navigate(`/artisan/${linkedArtisan.id}`)}>
                   Voir la boutique <i className="fa-solid fa-arrow-right"></i>
                 </button>
               )}
