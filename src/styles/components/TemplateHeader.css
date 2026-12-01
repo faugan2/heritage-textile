@@ -165,11 +165,11 @@
 
 /* Phone top bar: Plus, search and cart are grouped on the right, next to the burger */
 @media (max-width:600px){
-  .header__actions{flex:1;gap:6px;justify-content:flex-end;min-width:0}
+  .header__actions{flex:1;gap:14px;justify-content:flex-end;min-width:0}
   .header__actions > .plus-wrap,
   .header__actions > .search-toggle,
   .header__actions > .cart{flex:0 0 auto;width:auto;max-width:none;display:flex;justify-content:center;align-items:center}
-  .burger{flex:0 0 auto;margin-left:2px}
+  .burger{flex:0 0 auto;margin-left:6px}
 }
 
 /* Logout inside the burger drawer (logged-in users) */
