@@ -54,3 +54,19 @@
   .adl-stat{padding:14px}
   .adl-stat b{font-size:1.4rem}
 }
+
+/* Catégories & pays */
+.adl-tax{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.adl-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.adl-card .adl-h2{margin-bottom:4px}
+.adl-card__hint{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.adl-card__empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--muted);padding:8px 0 16px}
+.adl-list{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:8px}
+.adl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;flex-wrap:wrap}
+.adl-row.is-off .adl-row__name{color:var(--muted);text-decoration:line-through}
+.adl-row__name{font-weight:600;color:var(--navy)}
+.adl-row__actions{display:flex;gap:8px}
+.adl-add{display:flex;gap:10px}
+.adl-add input{flex:1;min-width:0;border:1px solid var(--border);border-radius:999px;padding:10px 16px;font:inherit}
+.adl-add input:focus{outline:2px solid var(--yellow);border-color:transparent}
+@media (max-width:900px){ .adl-tax{grid-template-columns:1fr} }

@@ -1,0 +1,139 @@
+import { useEffect, useState } from 'react'
+import {
+  subscribeList, addListItem, setListItemActive, removeListItem, importDefaultList,
+  CATEGORIES_COL, COUNTRIES_COL, DEFAULT_CATEGORIES, DEFAULT_COUNTRIES
+} from '../services/taxonomy'
+import '../styles/template/base.css'
+import '../styles/pages/AdminProducts.css'
+import '../styles/pages/AdminLayout.css'
+
+function TaxonomyCard({ title, colName, defaults, hint }) {
+  const [items, setItems] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [newName, setNewName] = useState('')
+  const [busyId, setBusyId] = useState(null)
+  const [message, setMessage] = useState('')
+
+  useEffect(() => subscribeList(colName, list => {
+    setItems(list)
+    setLoading(false)
+  }), [colName])
+
+  const run = async (id, fn) => {
+    setBusyId(id)
+    setMessage('')
+    try {
+      await fn()
+    } catch (err) {
+      console.error(err)
+      setMessage('Action impossible. Vérifiez vos droits administrateur.')
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  const add = async e => {
+    e.preventDefault()
+    const name = newName.trim()
+    if (!name) return
+    if (items.some(i => i.name.toLowerCase() === name.toLowerCase())) {
+      setMessage(`« ${name} » existe déjà.`)
+      return
+    }
+    await run('new', async () => {
+      await addListItem(colName, name)
+      setNewName('')
+    })
+  }
+
+  const remove = item => {
+    if (!window.confirm(`Supprimer « ${item.name} » ? Les produits déjà publiés garderont cette valeur.`)) return
+    run(item.id, () => removeListItem(colName, item.id))
+  }
+
+  const importDefaults = async () => {
+    setMessage('')
+    await run('import', () => importDefaultList(colName, defaults))
+  }
+
+  return (
+    <section className="adl-card">
+      <h2 className="adl-h2">{title}</h2>
+      <p className="adl-card__hint">{hint}</p>
+
+      {message && <p className="adm-message">{message}</p>}
+
+      {loading ? (
+        <p className="adm-empty">Chargement…</p>
+      ) : items.length === 0 ? (
+        <div className="adl-card__empty">
+          <p>Aucune valeur pour le moment.</p>
+          <button className="adm-btn adm-btn--ghost" onClick={importDefaults} disabled={busyId === 'import'}>
+            {busyId === 'import' ? 'Import…' : 'Importer les valeurs par défaut'}
+          </button>
+        </div>
+      ) : (
+        <ul className="adl-list">
+          {items.map(item => (
+            <li key={item.id} className={`adl-row ${item.active ? '' : 'is-off'}`}>
+              <span className="adl-row__name">{item.name}</span>
+              <div className="adl-row__actions">
+                <button
+                  className="adm-btn adm-btn--ghost adm-btn--sm"
+                  disabled={busyId === item.id}
+                  onClick={() => run(item.id, () => setListItemActive(colName, item.id, !item.active))}
+                >
+                  {item.active ? 'Désactiver' : 'Activer'}
+                </button>
+                <button
+                  className="adm-btn adm-btn--danger adm-btn--sm"
+                  disabled={busyId === item.id}
+                  onClick={() => remove(item)}
+                >
+                  Supprimer
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <form className="adl-add" onSubmit={add}>
+        <input
+          value={newName}
+          onChange={e => setNewName(e.target.value)}
+          placeholder={`Ajouter ${title.toLowerCase() === 'pays' ? 'un pays' : 'une catégorie'}…`}
+          aria-label="Nouvelle valeur"
+        />
+        <button className="adm-btn adm-btn--primary" type="submit" disabled={busyId === 'new' || !newName.trim()}>
+          Ajouter
+        </button>
+      </form>
+    </section>
+  )
+}
+
+export default function AdminTaxonomyPage() {
+  return (
+    <div>
+      <header className="adl-head">
+        <h1>Catégories & pays</h1>
+        <p>Les listes proposées aux artisans à la publication et les filtres de la boutique.</p>
+      </header>
+      <div className="adl-tax">
+        <TaxonomyCard
+          title="Catégories"
+          colName={CATEGORIES_COL}
+          defaults={DEFAULT_CATEGORIES}
+          hint="Un seul niveau de catégories. Une catégorie désactivée n'apparaît plus dans le formulaire ni dans les filtres."
+        />
+        <TaxonomyCard
+          title="Pays"
+          colName={COUNTRIES_COL}
+          defaults={DEFAULT_COUNTRIES}
+          hint="Pays d'origine proposés lors de la publication d'un produit."
+        />
+      </div>
+    </div>
+  )
+}

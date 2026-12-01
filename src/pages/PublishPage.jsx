@@ -4,17 +4,19 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
 import { db, storage } from '../config/firebase'
 import { useAuth } from '../context/AuthContext'
+import { useActiveNames } from '../hooks/useTaxonomy'
+import { CATEGORIES_COL, COUNTRIES_COL } from '../services/taxonomy'
 import '../styles/template/base.css'
 import '../styles/pages/Publish.css'
 
-const CATEGORIES = ['Tissus', 'Pagnes', 'Vêtements', 'Accessoires', 'Artisanat']
-const COUNTRIES = ['Togo', 'Ghana', 'Bénin', 'Côte d’Ivoire', 'Sénégal', 'Nigeria', 'Mali', 'Burkina Faso', 'Autre']
 
 const EMPTY = { title: '', category: '', price: '', quantity: '1', country: '', description: '' }
 const MAX_PHOTOS = 5
 const MAX_SIZE_MB = 5
 
 export default function PublishPage({ asAdmin = false }) {
+  const { names: categories } = useActiveNames(CATEGORIES_COL)
+  const { names: countries } = useActiveNames(COUNTRIES_COL)
   const { user } = useAuth()
   const [form, setForm] = useState(EMPTY)
   const [errors, setErrors] = useState({})
@@ -142,7 +144,7 @@ export default function PublishPage({ asAdmin = false }) {
               <label htmlFor="category">Catégorie</label>
               <select id="category" value={form.category} onChange={e => set('category', e.target.value)}>
                 <option value="">Choisir…</option>
-                {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                {categories.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
               {errors.category && <small className="publish__error">{errors.category}</small>}
             </div>
@@ -150,7 +152,7 @@ export default function PublishPage({ asAdmin = false }) {
               <label htmlFor="country">Pays d’origine</label>
               <select id="country" value={form.country} onChange={e => set('country', e.target.value)}>
                 <option value="">Choisir…</option>
-                {COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
+                {countries.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
               {errors.country && <small className="publish__error">{errors.country}</small>}
             </div>

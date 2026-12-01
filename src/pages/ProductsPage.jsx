@@ -2,6 +2,8 @@ import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams, useParams, useNavigate, useLocation } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { useApprovedProducts } from '../hooks/useProducts'
+import { useActiveNames } from '../hooks/useTaxonomy'
+import { CATEGORIES_COL } from '../services/taxonomy'
 import { formatPrice } from '../services/price'
 import '../styles/template/base.css'
 import '../styles/components/ProductCard.css'
@@ -11,6 +13,7 @@ const PRICE_MAX = 150000
 
 export default function ProductsPage() {
   const { products: allProducts } = useApprovedProducts()
+  const { names: categoryNames } = useActiveNames(CATEGORIES_COL)
   const [searchParams] = useSearchParams()
   const { subcategory } = useParams()
   const location = useLocation()
@@ -46,7 +49,7 @@ export default function ProductsPage() {
   }, [searchParams, subcategory])
 
 
-  const categories = ['Tous', 'Pagnes', 'Tissus', 'Vêtements', 'Accessoires']
+  const categories = ['Tous', ...categoryNames]
   const hasActiveFilters = selectedCategory !== 'Tous' || priceRange[0] > 0 || priceRange[1] < PRICE_MAX
 
   const filteredProducts = useMemo(() => {

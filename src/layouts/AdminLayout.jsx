@@ -8,6 +8,7 @@ const NAV = [
   { to: '/admin', label: 'Tableau de bord', icon: 'fa-gauge' },
   { to: '/admin/products', label: 'Produits', icon: 'fa-box-open', pendingBadge: true },
   { to: '/admin/products/new', label: 'Ajouter un produit', icon: 'fa-plus' },
+  { to: '/admin/taxonomy', label: 'Catégories & pays', icon: 'fa-tags' },
   { to: '/admin/users', label: 'Utilisateurs', icon: 'fa-users' },
   { to: '/admin/orders', label: 'Commandes', icon: 'fa-receipt' },
   { to: '/admin/content', label: 'Contenu', icon: 'fa-file-lines' },
