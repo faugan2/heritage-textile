@@ -188,6 +188,11 @@ export default function TemplateHeader() {
             <Link to="/account" className="icon-btn" aria-label="Mon compte">
               <i className="fa-regular fa-user"></i>
             </Link>
+            {isAuthenticated && (
+              <Link to="/publier" className="btn-publish-desktop" aria-label="Publier">
+                <i className="fa-solid fa-plus"></i> Publier
+              </Link>
+            )}
             <Link to="/cart" className="icon-btn cart" aria-label="Panier">
               <i className="fa-solid fa-cart-shopping"></i>
               <span className="cart__count">{getCartCount()}</span>
