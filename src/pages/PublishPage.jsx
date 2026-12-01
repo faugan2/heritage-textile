@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
-import { db } from '../config/firebase'
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
+import { db, storage } from '../config/firebase'
 import { useAuth } from '../context/AuthContext'
 import '../styles/template/base.css'
 import '../styles/pages/Publish.css'
@@ -10,6 +11,8 @@ const CATEGORIES = ['Tissus', 'Pagnes', 'Vêtements', 'Accessoires', 'Artisanat'
 const COUNTRIES = ['Togo', 'Ghana', 'Bénin', 'Côte d’Ivoire', 'Sénégal', 'Nigeria', 'Mali', 'Burkina Faso', 'Autre']
 
 const EMPTY = { title: '', category: '', price: '', quantity: '1', country: '', description: '' }
+const MAX_PHOTOS = 5
+const MAX_SIZE_MB = 5
 
 export default function PublishPage() {
   const { user } = useAuth()
@@ -18,6 +21,8 @@ export default function PublishPage() {
   const [saving, setSaving] = useState(false)
   const [done, setDone] = useState(false)
   const [serverError, setServerError] = useState('')
+  const [photos, setPhotos] = useState([])
+  const [progress, setProgress] = useState('')
 
   const set = (key, value) => setForm(f => ({ ...f, [key]: value }))
 
@@ -29,8 +34,39 @@ export default function PublishPage() {
     if (!(Number(form.quantity) >= 1)) e.quantity = 'La quantité doit être d’au moins 1.'
     if (!form.country) e.country = 'Choisissez le pays d’origine.'
     if (form.description.trim().length < 20) e.description = 'Décrivez le produit en 20 caractères minimum.'
+    if (photos.length === 0) e.photos = 'Ajoutez au moins une photo du textile.'
     setErrors(e)
     return Object.keys(e).length === 0
+  }
+
+  const addPhotos = (ev) => {
+    const files = Array.from(ev.target.files || [])
+    ev.target.value = ''
+    const valid = files.filter(f => f.type.startsWith('image/') && f.size <= MAX_SIZE_MB * 1024 * 1024)
+    setPhotos(prev => [
+      ...prev,
+      ...valid.map(f => ({ file: f, preview: URL.createObjectURL(f) }))
+    ].slice(0, MAX_PHOTOS))
+  }
+
+  const removePhoto = (idx) => {
+    setPhotos(prev => {
+      URL.revokeObjectURL(prev[idx].preview)
+      return prev.filter((_, i) => i !== idx)
+    })
+  }
+
+  const uploadPhotos = async () => {
+    const urls = []
+    for (let i = 0; i < photos.length; i++) {
+      setProgress(`Envoi des photos ${i + 1} / ${photos.length}…`)
+      const f = photos[i].file
+      const safeName = f.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+      const path = `products/${user?.uid || 'anonymous'}/${Date.now()}-${i}-${safeName}`
+      const snap = await uploadBytes(ref(storage, path), f, { contentType: f.type })
+      urls.push(await getDownloadURL(snap.ref))
+    }
+    return urls
   }
 
   const handleSubmit = async (ev) => {
@@ -39,7 +75,10 @@ export default function PublishPage() {
     if (!validate()) return
     setSaving(true)
     try {
+      const imageUrls = await uploadPhotos()
+      setProgress('Enregistrement…')
       await addDoc(collection(db, 'her_products'), {
+        images: imageUrls,
         title: form.title.trim(),
         category: form.category,
         price: Number(form.price),
@@ -51,6 +90,8 @@ export default function PublishPage() {
         status: 'pending',
         createdAt: serverTimestamp(),
       })
+      photos.forEach(p => URL.revokeObjectURL(p.preview))
+      setPhotos([])
       setDone(true)
       setForm(EMPTY)
     } catch (err) {
@@ -58,6 +99,7 @@ export default function PublishPage() {
       setServerError('Impossible d’enregistrer votre publication. Réessayez dans un instant.')
     } finally {
       setSaving(false)
+      setProgress('')
     }
   }
 
@@ -132,10 +174,26 @@ export default function PublishPage() {
             {errors.description && <small className="publish__error">{errors.description}</small>}
           </div>
 
+          <div className="publish__field">
+            <label htmlFor="photos">Photos du textile (5 maximum, 5 Mo chacune)</label>
+            <input id="photos" type="file" accept="image/*" multiple onChange={addPhotos} disabled={photos.length >= MAX_PHOTOS} />
+            {errors.photos && <small className="publish__error">{errors.photos}</small>}
+            {photos.length > 0 && (
+              <div className="publish__thumbs">
+                {photos.map((p, idx) => (
+                  <div key={p.preview} className="publish__thumb">
+                    <img src={p.preview} alt={`Photo ${idx + 1}`} />
+                    <button type="button" onClick={() => removePhoto(idx)} aria-label="Retirer la photo">×</button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           {serverError && <p className="publish__error publish__error--block">{serverError}</p>}
 
           <button className="publish__btn publish__btn--submit" type="submit" disabled={saving}>
-            {saving ? 'Envoi en cours…' : 'Envoyer la publication'}
+            {saving ? (progress || 'Envoi en cours…') : 'Envoyer la publication'}
           </button>
         </form>
       </div>
