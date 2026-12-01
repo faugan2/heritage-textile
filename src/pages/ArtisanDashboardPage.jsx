@@ -1,14 +1,12 @@
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { collection, query, where, onSnapshot } from 'firebase/firestore'
+import { db } from '../config/firebase'
+import { useAuth } from '../context/AuthContext'
+import { formatPrice } from '../services/price'
 import '../styles/template/base.css'
 import '../styles/pages/Products.css'
 import '../styles/pages/Dashboard.css'
-
-const STATS = [
-  { label: 'Produits', value: '24', icon: 'fa-box-open', bg: '#dbeafe', color: '#2563eb' },
-  { label: 'Ventes', value: '156', icon: 'fa-chart-line', bg: '#dcfce7', color: '#059669' },
-  { label: 'Abonnés', value: '1 250', icon: 'fa-users', bg: '#f3e8ff', color: '#7c3aed' },
-  { label: 'Note moyenne', value: '4,8 / 5', icon: 'fa-star', bg: '#fff8e6', color: '#8a5a00' }
-]
 
 const LINKS = [
   { to: '/artisan/products', title: 'Mes produits', text: 'Gérez vos produits et stocks', icon: 'fa-box-open' },
@@ -18,6 +16,48 @@ const LINKS = [
 ]
 
 export default function ArtisanDashboardPage() {
+  const { user } = useAuth()
+  const [myProducts, setMyProducts] = useState(null)
+  const [myOrders, setMyOrders] = useState(null)
+
+  // Produits publiés par le compte connecté
+  useEffect(() => {
+    if (!user) return
+    const q = query(collection(db, 'her_products'), where('ownerUid', '==', user.uid))
+    return onSnapshot(q, snap => setMyProducts(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
+      err => { console.error(err); setMyProducts([]) })
+  }, [user])
+
+  // Commandes contenant au moins un produit de l'artisan (sellerUids est rempli par les commandes)
+  useEffect(() => {
+    if (!user) return
+    const q = query(collection(db, 'her_orders'), where('sellerUids', 'array-contains', user.uid))
+    return onSnapshot(q, snap => setMyOrders(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
+      err => { console.error(err); setMyOrders([]) })
+  }, [user])
+
+  const stats = useMemo(() => {
+    const products = myProducts || []
+    const orders = myOrders || []
+    const revenue = orders.reduce((sum, o) => sum + (Number(o.sellerTotals?.[user?.uid]) || 0), 0)
+    return {
+      approved: products.filter(p => p.status === 'approved').length,
+      pending: products.filter(p => p.status === 'pending').length,
+      orders: orders.length,
+      revenue
+    }
+  }, [myProducts, myOrders, user])
+
+  const loading = myProducts === null || myOrders === null
+  const v = val => (loading ? '…' : val)
+
+  const STATS = [
+    { label: 'Produits publiés', value: v(stats.approved), icon: 'fa-box-open', bg: '#dbeafe', color: '#2563eb' },
+    { label: 'En attente de validation', value: v(stats.pending), icon: 'fa-clock', bg: '#fff8e6', color: '#8a5a00' },
+    { label: 'Commandes reçues', value: v(stats.orders), icon: 'fa-bag-shopping', bg: '#dcfce7', color: '#059669' },
+    { label: 'Chiffre d’affaires', value: loading ? '…' : formatPrice(stats.revenue), icon: 'fa-chart-line', bg: '#f3e8ff', color: '#7c3aed' }
+  ]
+
   return (
     <div className="min-h-screen bg-white">
       <section className="page-hero">
