@@ -62,7 +62,7 @@ export default function PublishPage() {
       setProgress(`Envoi des photos ${i + 1} / ${photos.length}…`)
       const f = photos[i].file
       const safeName = f.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-      const path = `products/${user?.uid || 'anonymous'}/${Date.now()}-${i}-${safeName}`
+      const path = `her_products/${user?.uid || 'anonymous'}/${Date.now()}-${i}-${safeName}`
       const snap = await uploadBytes(ref(storage, path), f, { contentType: f.type })
       urls.push(await getDownloadURL(snap.ref))
     }
