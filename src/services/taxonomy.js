@@ -1,7 +1,8 @@
 import {
   collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, writeBatch, serverTimestamp
 } from 'firebase/firestore'
-import { db } from '../config/firebase'
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
+import { db, storage } from '../config/firebase'
 
 // Listes gérées par l'admin : catégories et pays d'origine des produits
 export const CATEGORIES_COL = 'her_categories'
@@ -18,7 +19,8 @@ export function subscribeList(colName, callback) {
       const items = snap.docs.map(d => ({
         id: d.id,
         name: d.data().name || '',
-        active: d.data().active !== false
+        active: d.data().active !== false,
+        flagUrl: d.data().flagUrl || ''
       }))
       items.sort((a, b) => a.name.localeCompare(b.name, 'fr'))
       callback(items)
@@ -34,6 +36,17 @@ export const setListItemActive = (colName, id, active) =>
   updateDoc(doc(db, colName, id), { active })
 
 export const removeListItem = (colName, id) => deleteDoc(doc(db, colName, id))
+
+// Drapeau d'un pays (image stockée sous le préfixe her_countries/)
+export async function uploadCountryFlag(id, file) {
+  const safe = file.name.replace(/[^\w.-]/g, '_')
+  const snap = await uploadBytes(ref(storage, `her_countries/${id}-${Date.now()}-${safe}`), file, { contentType: file.type })
+  const url = await getDownloadURL(snap.ref)
+  await updateDoc(doc(db, COUNTRIES_COL, id), { flagUrl: url })
+  return url
+}
+
+export const removeCountryFlag = (id) => updateDoc(doc(db, COUNTRIES_COL, id), { flagUrl: '' })
 
 export async function importDefaultList(colName, names) {
   const batch = writeBatch(db)

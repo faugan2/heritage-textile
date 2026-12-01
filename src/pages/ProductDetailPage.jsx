@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import DigitalPassport from '../components/DigitalPassport'
 import { useApprovedProducts } from '../hooks/useProducts'
+import { useCountryFlags } from '../hooks/useTaxonomy'
 import { formatPrice } from '../services/price'
 import { useCart } from '../context/CartContext'
 import { useFavorites } from '../context/FavoritesContext'
@@ -26,6 +27,7 @@ const NOT_FOUND = {
 
 export default function ProductDetailPage() {
   const { products: allProducts } = useApprovedProducts()
+  const { flags: countryFlags } = useCountryFlags()
   const { id } = useParams()
   const navigate = useNavigate()
   const { addToCart, isInCart } = useCart()
@@ -132,6 +134,9 @@ export default function ProductDetailPage() {
               <p className="pdp-artisan__label">Artisan certifié</p>
               <h3 className="pdp-artisan__name">{product.artisan}</h3>
               <p className="pdp-artisan__country">
+                {countryFlags[product.artisanCountry] && (
+                  <img className="pdp-flag" src={countryFlags[product.artisanCountry]} alt="" />
+                )}
                 <i className="fa-solid fa-location-dot"></i> {product.artisanCountry}
               </p>
               {product.artisanId && (

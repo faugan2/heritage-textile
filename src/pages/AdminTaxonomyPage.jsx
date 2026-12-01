@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import {
   subscribeList, addListItem, setListItemActive, removeListItem, importDefaultList,
+  uploadCountryFlag, removeCountryFlag,
   CATEGORIES_COL, COUNTRIES_COL, DEFAULT_CATEGORIES, DEFAULT_COUNTRIES
 } from '../services/taxonomy'
 import '../styles/template/base.css'
 import '../styles/pages/AdminProducts.css'
 import '../styles/pages/AdminLayout.css'
 
-function TaxonomyCard({ title, colName, defaults, hint }) {
+function TaxonomyCard({ title, colName, defaults, hint, withFlags = false }) {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [newName, setNewName] = useState('')
@@ -76,8 +77,43 @@ function TaxonomyCard({ title, colName, defaults, hint }) {
         <ul className="adl-list">
           {items.map(item => (
             <li key={item.id} className={`adl-row ${item.active ? '' : 'is-off'}`}>
-              <span className="adl-row__name">{item.name}</span>
+              <span className="adl-row__name">
+                {withFlags && (
+                  item.flagUrl
+                    ? <img className="adl-flag" src={item.flagUrl} alt="" />
+                    : <span className="adl-flag adl-flag--empty"><i className="fa-regular fa-flag"></i></span>
+                )}
+                {item.name}
+              </span>
               <div className="adl-row__actions">
+                {withFlags && (
+                  <>
+                    <label className="adm-btn adm-btn--ghost adm-btn--icon" title={item.flagUrl ? 'Remplacer le drapeau' : 'Ajouter un drapeau'} aria-label={`Drapeau de ${item.name}`}>
+                      <i className="fa-solid fa-image"></i>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        onChange={e => {
+                          const file = e.target.files?.[0]
+                          e.target.value = ''
+                          if (file) run(item.id, () => uploadCountryFlag(item.id, file))
+                        }}
+                      />
+                    </label>
+                    {item.flagUrl && (
+                      <button
+                        className="adm-btn adm-btn--ghost adm-btn--icon"
+                        title="Retirer le drapeau"
+                        aria-label={`Retirer le drapeau de ${item.name}`}
+                        disabled={busyId === item.id}
+                        onClick={() => run(item.id, () => removeCountryFlag(item.id))}
+                      >
+                        <i className="fa-solid fa-xmark"></i>
+                      </button>
+                    )}
+                  </>
+                )}
                 <button
                   className="adm-btn adm-btn--ghost adm-btn--sm"
                   disabled={busyId === item.id}
@@ -113,7 +149,7 @@ function TaxonomyCard({ title, colName, defaults, hint }) {
   )
 }
 
-function TaxonomyPage({ title, intro, colName, defaults, hint }) {
+function TaxonomyPage({ title, intro, colName, defaults, hint, withFlags }) {
   return (
     <div>
       <header className="adl-head">
@@ -121,7 +157,7 @@ function TaxonomyPage({ title, intro, colName, defaults, hint }) {
         <p>{intro}</p>
       </header>
       <div className="adl-tax">
-        <TaxonomyCard title={title} colName={colName} defaults={defaults} hint={hint} />
+        <TaxonomyCard title={title} colName={colName} defaults={defaults} hint={hint} withFlags={withFlags} />
       </div>
     </div>
   )
@@ -143,10 +179,11 @@ export function AdminCountriesPage() {
   return (
     <TaxonomyPage
       title="Pays"
-      intro="Les pays d'origine proposés lors de la publication d'un produit."
+      intro="Les pays d'origine proposés lors de la publication d'un produit, avec leur drapeau affiché au public."
       colName={COUNTRIES_COL}
       defaults={DEFAULT_COUNTRIES}
-      hint="Un pays désactivé n'apparaît plus dans le formulaire de publication."
+      withFlags
+      hint="Ajoutez un drapeau à chaque pays (icône image). Un pays désactivé n'apparaît plus dans le formulaire ni sur les produits."
     />
   )
 }

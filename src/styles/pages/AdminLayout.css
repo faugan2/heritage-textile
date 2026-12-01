@@ -76,3 +76,8 @@
 .adl-photo__tools{position:absolute;top:6px;right:6px;display:flex;gap:4px;align-items:center}
 .adl-photo__tools button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(20,33,90,.85);color:#fff;cursor:pointer;font-size:.75rem}
 .adl-photo__main{background:var(--yellow);color:var(--navy);font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 8px}
+
+/* Drapeaux des pays */
+.adl-row__name{display:flex;align-items:center;gap:10px}
+.adl-flag{width:32px;height:22px;object-fit:cover;border-radius:4px;border:1px solid var(--border);flex-shrink:0}
+.adl-flag--empty{display:inline-grid;place-items:center;color:var(--muted);background:#f3f4f6}

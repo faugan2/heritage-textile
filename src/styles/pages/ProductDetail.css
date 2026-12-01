@@ -78,3 +78,5 @@
 
 .pdp-btn--in-cart{background:#d1d5db !important;color:#4b5563 !important;cursor:not-allowed}
 .pdp-btn--in-cart:hover{transform:none;box-shadow:none}
+
+.pdp-flag{width:22px;height:15px;object-fit:cover;border-radius:3px;margin-right:6px;vertical-align:middle;border:1px solid var(--border)}
